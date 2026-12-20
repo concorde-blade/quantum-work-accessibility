@@ -1,14 +1,18 @@
-# Access to quantum work: environmental information, spatial range and circuit depth
+# Quantum Work Accessibility and Thermodynamic Irreversibility
 
-**We develop an operational theory of access to quantum work. We characterize the conditions for recovering extractable work in terms of environmental information, spatial range and circuit depth.**
+### Why can local ergotropy vanish when global ergotropy is conserved?
 
-**For a fixed finite classical record of the environment, we prove that the optimal gain in work from feedback has exactly three possible behaviors at small information budgets: it vanishes identically, scales linearly with the budget or scales as its square root. The structure of optimal work-extraction operations determines which behavior occurs.**
+**We develop an operational theory of quantum work accessibility and show that global ergotropy can be conserved even as local ergotropy vanishes.**
 
-**For a class of quantum many-body systems with autonomous, local, energy-conserving dynamics, we further prove that thermalization of the initially perturbed region suffices for ergotropy to vanish asymptotically in every fixed finite region, while global ergotropy remains constant. The minimum spatial range and the minimum local circuit depth needed to recover any fixed fraction of the global ergotropy both diverge with time.**
+The work value of environmental information depends on how it affects the choice of optimal work-extraction operation. For a fixed finite classical record of the environment, we prove that the optimal gain in work from feedback has exactly three possible behaviors at small information budgets: it vanishes identically, scales linearly with the budget or scales as its square root. The structure of optimal work-extraction operations determines which behavior occurs.
+
+For a class of quantum many-body systems with autonomous, local, energy-conserving dynamics, we further prove that thermalization of the initially perturbed region suffices for ergotropy to vanish asymptotically in every fixed finite region, while global ergotropy remains constant. The minimum spatial range and the minimum local circuit depth needed to recover any fixed fraction of the global ergotropy both diverge with time.
+
+**These results provide an operational explanation of local thermodynamic irreversibility under globally reversible dynamics in terms of information and control resources.**
 
 [中文](README.md) · [Manuscript (PDF)](paper/main.pdf) · [Theorems and proofs](THEORY.en.md) · [Models and data](MODELS.en.md) · [Reproduction](REPRODUCE.md)
 
-## Why can local ergotropy vanish while global ergotropy is conserved?
+## Main results
 
 **1. How much extra work can environmental information yield?** We prove a **trichotomy for the work value of information**. For a finite-dimensional system and a fixed finite classical record, the optimal gain as the information budget $`B\to0`$ is identically zero, linear in $`B`$, or proportional to $`\sqrt B`$ to leading order. The square-root response occurs exactly when the record distinguishes operations tied on the mean state.
 
