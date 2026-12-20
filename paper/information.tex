@@ -1,0 +1,65 @@
+\section{Which information can change the discharge?}\label{sec:info}
+A fixed measurement has finitely many labels $x$, prior $p_x>0$ and states $\rho_x$ on a finite-dimensional system. Write $\sigma=\sum p_x\rho_x$. The controller can design any finite classical channel $X\to Y$. Write $q_y=\Pr(Y=y)$, $\pi_x^y=\Pr(X=x\mid Y=y)$, $M_y=\sum_x\pi_x^y\rho_x$. We charge
+\begin{align}
+ I_Y&=I(S{:}Y)=\E D(M_Y\Vert\sigma), &
+ G_Y&=\E\W(M_Y)-\W(\sigma)=P(\sigma)-\E P(M_Y),\nonumber\\
+ \V(B)&=\sup_{I_Y\le B}G_Y.\label{report}
+\end{align}
+This is neither a communication rate nor generally $I(X{:}Y)$. The feasibility constraint is $\sum_y q_y\pi^y=p$, not just $\E M_Y=\sigma$: the encoder is $q_y\pi_x^y/p_x$~\cite{persuasion}. No optimization over a different quantum measurement is included.
+
+Denote the minimizing observables in~\eqref{def} by $\K(M)$. The loss relative to reporting the original label is
+\begin{equation}\label{regret}
+ G_X-G_Y=\sum_y q_y\min_{K=V^\dagger HV}\sum_x\pi_x^y[\Tr K\rho_x-P(\rho_x)].
+\end{equation}
+Every summand inside brackets is nonnegative. Thus a message can pool labels losslessly precisely when \emph{all} its positive-weight labels share an optimum. Pairwise intersections alone are not the test. For arbitrary preparations the gain is a feedback advantage, not necessarily a previous storage loss.
+
+\begin{theorem}[Fixed-record trichotomy]\label{thm:A}
+For fixed $H$, states and positive prior, exactly one case holds:
+\begin{enumerate}
+\item $\bigcap_x\K(\rho_x)\ne\varnothing$. Then $\V(B)=0$ for all $B$.
+\item There is no common optimum, but for each $x$, $\Tr K\rho_x$ is the same for all $K\in\K(\sigma)$. Then $\V(B)=CB+o(B)$ as $B\downarrow0$, with $0<C<\infty$.
+\item Some pair in $\K(\sigma)$ gives different expectations on some $\rho_x$. Then $\V(B)=r_*\sqrt{2B}+O(B)$, where $r_*>0$.
+\end{enumerate}
+No commutativity or energy preservation of the preparation is required. A record or Hamiltonian varying with the budget is a different limit.
+\end{theorem}
+
+\subsection{Proof: selecting a tied action versus changing the action}
+Work on the support of $\sigma$, which contains all conditional supports by positivity. Its $n$ positive eigenvalues are assigned the lowest $n$ energies. Fix a blind optimum $K_0\in\K(\sigma)$. The gain is the expectation of
+\begin{equation}\label{two}
+ \underbrace{\Tr K_0M-\min_{K\in\K(\sigma)}\Tr KM}_{\text{select a blind optimum}}
+ +\underbrace{\min_{K\in\K(\sigma)}\Tr KM-P(M)}_{J(M):\ \text{readjust}}.
+\end{equation}
+Both terms are nonnegative. Uniformly over all posteriors,
+\begin{equation}\label{quad}
+ J(M)\le L D(M\Vert\sigma),\qquad L<\infty.
+\end{equation}
+To see this, split the positive spectrum of $\sigma$ into distinct eigenvalue blocks $\Pi_j$ and let $\Delta=M-\sigma$. Within each block diagonalize $\Pi_j\Delta\Pi_j$ in descending order. Sorting within the assigned energy slots is optimal among blind optima: equality in passive sorting allows exactly rotations inside tied populations and immaterial exchanges of equal energies. For small $\Delta$, choose an anti-Hermitian off-block generator $A$ with $[A,\sigma]=-\Delta_{\rm off}$, by division by the fixed nonzero eigenvalue differences. Then $\norm A=O(\norm\Delta)$ and
+\[
+ e^A M e^{-A}=\sigma+\sum_j\Pi_j\Delta\Pi_j+O(\norm\Delta^2).
+\]
+The block order is unchanged for small perturbations. Continuity of the sorted eigenvalues with Lipschitz constant one in operator norm gives $J=O(\norm\Delta^2)$. If there is a single block, $J=0$. Quantum Pinsker and compactness away from $\sigma$ give~\eqref{quad}, including arbitrarily rare, far posteriors.
+
+A common optimum gives case 1 by~\eqref{regret}; all blind optima then work on every label since their prior-averaged regret is zero. If selection vanishes and no common optimum exists, the exact coefficient is
+\begin{equation}\label{slope}
+ C=\sup_{M\in\operatorname{conv}\{\rho_x\},\ M\ne\sigma}
+ \frac{\Tr K_0 M-P(M)}{D(M\Vert\sigma)}.
+\end{equation}
+It is finite by~\eqref{quad} and positive on some label. The upper bound is pointwise. For the converse choose any posterior $\pi$ realizing $M$, give it probability $a$, and pool the remainder with posterior $(p-a\pi)/(1-a)$. This is feasible for small $a$. The cost is $aD(M\Vert\sigma)+O(a^2)$ and the gain at least $a[\Tr K_0 M-P(M)]$. Invert the cost near zero first, then take the supremum. A local Taylor expansion alone would miss these rare reports.
+
+For case 3 put $T=\operatorname{span}_{\mathbb R}\{\rho_x-\sigma\}$. Give it the positive inner product $g(U,V)=\Tr U\,\dd\log_\sigma[V]$, where in a spectral basis the derivative multiplies entry $ij$ by $(\log l_i-\log l_j)/(l_i-l_j)$ with diagonal limit $1/l_i$~\cite{bkm}. Let $b_K$ represent the linear functional $U\mapsto-\Tr KU$ on $T$ in this metric. Set
+\begin{equation}\label{rad}
+ r_*=\min_{b\in T}\max_{K\in\K(\sigma)}\norm{b_K-b}_g.
+\end{equation}
+The radius is positive exactly when some label resolves a tie. At the minimizing center $b$, selection has expectation $\E\max_{K\in\K(\sigma)}g(b_K-b,M_Y-\sigma)$, since the discarded linear term averages to zero. On the posterior hull,
+$\norm{M-\sigma}_g\le\sqrt{2D(M\Vert\sigma)}+cD(M\Vert\sigma)$ by Taylor expansion at the full-rank support state and compactness elsewhere. Jensen and~\eqref{quad} give the upper bound.
+
+The center is a convex combination of finitely many contact points $b_i$: otherwise a separating direction moves it closer to all contacts, hence by compactness decreases the radius. With those weights use displacements $U_i=t(b_i-b)/r_*$. They average to zero, give selection $t r_*$ and cost $t^2/2+O(t^3)$. A fixed linear right inverse of $v\mapsto\sum_x v_x\rho_x$ from the zero-sum hyperplane onto $T$ lifts these displacements to changes of label probabilities averaging to zero. Positivity of $p_x$ ensures feasibility. Taking $t=\sqrt{2B}-c'B$ with large enough $c'$ proves the lower bound.\hfill$\square$
+
+\subsection{The same channel, two responses}\label{sec:three}
+Set $H=\operatorname{diag}(0,1,1)$, $\rho=\operatorname{diag}(7,9,1)/17$, and let $J$ exchange the excited levels. The two random unitary ensembles are $\{(3/4,\id),(1/4,J)\}$ and $\{(1/2,\sqrt{3}\id/2\pm\ii J/2)\}$, the latter with two signs. Equivalently measure a coherent controlled-swap meter in two bases. Both give $3M/4+JMJ/4$ for every input $M$, the same branch spectra and full gain $2/17$. The mean is $\operatorname{diag}(7,7,3)/17$. The ground and the first excited direction tie. Only the first record distinguishes them.
+
+The excited block has weight $p=10/17$, mean polarization $m=0.4$ and full radius $a=0.8$. Its posterior radius $r$ gives work $p(r-m)_+/2$ by direct sorting. Put $f(r)=[(1+r)\log(1+r)+(1-r)\log(1-r)]/2$. Axial posterior polarizations $m\pm u$, equiprobable, give
+\[
+ B=p[(f(m+u)+f(m-u))/2-f(m)],\qquad G_{\parallel}=pu/4\quad(0\le u\le0.4).
+\]
+The priors are respected since axial endpoints are $\pm a$. This witness attains the leading coefficient: on the axial line the selection functional is a positive part of slope $p/2$, with metric $p/(1-m^2)$, giving $G_{\parallel}\sim\sqrt{p(1-m^2)B/8}$. For transverse endpoints $(m,\pm\sqrt{a^2-m^2})$, all radii satisfy $r\ge m$. Convexity of $f$ bounds the average radius at fixed budget, with equality for opposite reports of identical radius. Thus $B=p[f(r)-f(m)]$, $\V_\perp=p(r-m)/2$. The witness-to-optimum ratio at $B=10^{-6}$ is $210.5758\ldots$; both gains tend to zero.

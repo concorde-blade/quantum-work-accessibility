@@ -1,0 +1,43 @@
+\section{Why a fixed region fails}\label{sec:dynamic}
+Take a qubit half-chain, $H_0=\sum_j n_j$, $n=|1\rangle\langle1|$, $0<q<1/2$, $\beta=\log[(1-q)/q]$. Let $\omega$ be the thermal product state with restriction $\Omega_m=\operatorname{diag}(1-q,q)^{\otimes m}$ on the first $m$ sites. Initially only a fixed prefix $C$ differs from this background: $\rho_C\otimes\Omega_{C^c}$ with $[\rho_C,H_C]=0$. The notation denotes consistent local states. The \emph{entire} initial perturbation is in $C$.
+
+Storage is a fixed autonomous, bare-energy-preserving unitary evolution. In finite boxes write $\alpha_t(A)=e^{-\ii tG}Ae^{\ii tG}$, $[G,H_0]=0$. First take the thermodynamic limit at fixed time and fixed regions. Assume the limit is a group of product-state-preserving, number-covariant automorphisms, strongly continuous in the thermal Hilbert space. The background is stationary, not a renewed reservoir. No finite box is assumed to relax forever. Put
+\begin{equation}\label{perturb}
+ x=\Omega_C^{-1}\rho_C-\id,\quad \langle A,B\rangle_\omega=\omega(A^\dagger B),\quad U_t x=\alpha_t(x),\quad
+ \rho_m(t)=\Omega_m(\id+E_m U_t x).
+\end{equation}
+Here $E_m$ averages the exterior with its thermal state, the orthogonal projection onto the finite local operator space. The formula follows in a box by commuting the reference state through the evolution and then taking the local limit. The projected operator is neutral, Hermitian, of mean zero and bounded in operator norm by $\norm{x}_\infty$. The group $U_t$ is unitary in the thermal inner product.
+
+Let $\W_m(t)$ be~\eqref{def} on the first $m$ sites. Set $\W_*=\lim_{L\to\infty}\W_L(0)>0$; finite-box global work is constant by isospectrality and energy conservation. This limit exists by monotonicity under adding accessible sites and the finite initial relative-entropy bound. An isolated core can itself be passive. For $0<\eta<1$ let
+\begin{equation}\label{costs}
+ R_\eta(t)=\min\{m:\W_m(t)\ge\eta\W_*\},\qquad
+ D_\eta(t;\ell)=\text{minimum preprocessing depth to attain }\eta\W_* .
+\end{equation}
+For depth, the terminal arbitrary unitary acts on only the first fixed $\ell$ sites. Before it, each layer consists of disjoint nearest-neighbor two-qubit gates conserving the pair's bare energy. Parameters and time may be known exactly. There is no measurement or report unless explicitly added. Empty feasible sets cost infinity. For a preparation circuit $P$ and final unitary $V$, replacing $VP$ by $P^\dagger VP$ keeps the work and confines its support to the backward cone. Thus
+\begin{equation}\label{cone}
+ D_\eta(t;\ell)\ge \pos{R_\eta(t)-\ell}.
+\end{equation}
+We do not assume every energy-conserving unitary can be compiled into such gates~\cite{marvian}.
+
+\begin{theorem}[One local return test]\label{thm:B}
+For the initial state and autonomous group above, the following are equivalent as $t\to\infty$:
+\begin{enumerate}
+\item $\rho_C(t)\to\Omega_C$ in trace norm;
+\item $g(t)=\langle x,U_t x\rangle_\omega/\norm{x}_{2,\omega}^2\to0$;
+\item $\rho_m(t)\to\Omega_m$ for every fixed $m$.
+\end{enumerate}
+Each implies $\W_m(t)/\W_*\to0$ for every fixed $m$, and $R_\eta,D_\eta\to\infty$ for every fixed target and fixed readout. All implications hold also with convergence in time density, in which case the three conditions are equivalent to absence of atoms in the spectral probability measure of $x$.
+\end{theorem}
+\begin{proof}
+The numerator of $g$ is the deviation of a core observable from its thermal mean. If it tends to zero, so does $\langle y,U_t x\rangle_\omega$ for every finite linear combination $y$ of time translates of $x$, since only fixed time shifts occur. Approximate in the cyclic subspace; its orthogonal complement contributes zero. Hence $U_t x$ tends weakly to zero, and every finite-rank projection $E_m U_t x$ tends to zero in norm. Equation~\eqref{perturb} yields the third assertion; the converse is immediate. Further,
+\begin{equation}\label{projection}
+ 0\le\beta\W_m(t)\le D(\rho_m(t)\Vert\Omega_m)
+ \le\log(1+\norm{E_m U_t x}_{2,\omega}^2).
+\end{equation}
+The first upper bound is~\eqref{balance} without a message. For the second, apply Jensen to the logarithm of the commuting likelihood ratio, weighted by $\rho_m$. Monotonicity in $m$ and~\eqref{cone} finish the pointwise claim.
+
+A property holds in time density if the relative length of its exceptional set in $[0,T]$ tends to zero. For convergence this is required at every fixed tolerance. Fixed time shifts preserve it. Writing $g(t)=\int e^{-\ii tE}\mu(\dd E)$, the average of $|g|^2$ on $[0,T]$ tends to $\sum_E\mu(\{E\})^2$ by integrating the two-frequency kernel and using dominated convergence. Boundedness makes zero mean square equivalent to convergence to zero in time density. The same cyclic-subspace argument applies.
+\end{proof}
+\begin{remark}
+The detector must see the whole initial source. A time-programmed swap of a single excited qubit into a neighboring thermal site followed by stopping leaves the original site thermal and the work nearby. It is not a fixed autonomous group. A second independent nonthermal source placed outside the measured core would also invalidate the inference. The theorem concerns every \emph{fixed prefix}, not a movable window that follows an excitation.
+\end{remark}

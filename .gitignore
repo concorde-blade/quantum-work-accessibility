@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+work/
+.venv/
+*.aux
+*.bbl
+*.blg
+*.fls
+*.toc
+*.log
+*.fdb_latexmk
+*.out
+*.synctex.gz
+*.xdv

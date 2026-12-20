@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={When does quantum work become inaccessible?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Scope}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\V}{\mathcal V}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\pos}[1]{[#1]_+}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.6em}
+\title{When does quantum work become inaccessible?\\[3pt]\large Information, spatial range and the depth of local control}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller can lose work by not knowing which operation to apply or by not reaching the sites where it must act. We study the maximum mean energy decrease on a single copy. For every fixed finite classical record the optimal gain from a small report is identically zero, linear, or proportional to the square root of system--message mutual information. We identify both nonzero coefficients. For an initially local perturbation of an invariant thermal product state on a half-chain, autonomous relaxation of the perturbed core alone forces the recoverable fraction on every fixed prefix to vanish. Without a relaxation rate we obtain lower bounds of order $\log\log t$ on the range and $\sqrt{\log t/\log\log t}$ on the depth for most times. A positive lower spectral dimension improves the range bound to logarithmic. A fixed chain with uniformly positive bonds defeats any proposed common pointwise rate. A relative-entropy balance relates the two control problems without equating information and work.
+\end{abstract}
+
+\section{One objective, three questions}\label{sec:map}
+After storage stops and the interactions are switched off, a cyclic unitary $V$ on an accessible system in state $M$ lowers the mean bare energy by $\Tr M(H-V^\dagger HV)$. With no other restrictions the maximum is the ergotropy~\cite{abn},
+\begin{equation}\label{def}
+ P(M)=\min_{K=V^\dagger HV}\Tr KM,\qquad \W(M)=\Tr HM-P(M).
+\end{equation}
+The minimum pairs descending populations with ascending energies. This is not a deterministic battery yield or a net gain after control, preparation, feedback, erasure and switching costs. No fresh ancilla, second copy, bath reset or uncharged waiting is allowed. Logs are natural. In the chain we set $\hbar$ and the bare gap to one.
+
+\begin{enumerate}
+\item \textbf{Which record matters?} Theorem~\ref{thm:A} classifies all small-budget responses for a fixed finite record. The example in Sec.~\ref{sec:three} keeps the entire unconditioned channel fixed.
+\item \textbf{How much must we reach?} Theorem~\ref{thm:B} needs a local return test, not a hypothesis on the spreading of work. A core is the support of the \emph{initial} perturbation, not an arbitrary thermometer.
+\item \textbf{How fast must costs grow?} Theorems~\ref{thm:C} and~\ref{thm:slow} distinguish bounds at most times from those at every late time. Corollary~\ref{cor:joint} allows a limited report as well as coherent control.
+\end{enumerate}
+For a fixed region $R$, let a classical message $Y$ give conditional states $M_y$ with mean $\rho_R$, and let $M'_y$ be the unitary outputs. With $\tau_R=e^{-\beta H_R}/Z$ and $\beta>0$,
+\begin{equation}\label{balance}
+ \boxed{\beta\overline W=D(\rho_R\Vert\tau_R)+I(R{:}Y)-\E D(M'_Y\Vert\tau_R).}
+\end{equation}
+Here $D$ denotes quantum relative entropy. Expand $D(M\Vert\tau_R)=\beta\Tr H_R M-S(M)+\log Z$, average and use entropy preservation. A message adds information to the account, but the available actions determine the residual term. In particular $I/\beta$ does \emph{not} in general bound the gain over the best blind unitary: the blind output can itself have nonzero residual free energy. If the message comes solely from measuring the exterior $C$, then $I(R{:}Y)\le I(R{:}C)$ by data processing. A retained preparation record need not obey that last bound.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{../figures/evidence.pdf}
+\caption{Two different experiments. (a) A feasible axial report already beats the optimal transverse report by a factor $210.576$ at $10^{-6}$ nat. The axial curve is not asserted to be the entire optimum. (b) A uniform chain of 256 sites, $q=1/4$, $s=2/3$. Every instantaneous occupation string has its initial probability. Different accessible prefixes lose their work at different times. Fractions use the infinite-volume initial work. Section~\ref{sec:chain} derives this example, not a universal velocity.}\label{fig:compare}
+\end{figure}
+
+\input{information}
+\input{dynamics}
+\input{bounds}
+\input{chain}
+\input{counterexample}
+\input{context}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
