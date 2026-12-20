@@ -1,5 +1,20 @@
 # Reproduction / 复算说明
 
+## 项目总览图 / Project overview figure
+
+[中文模型说明](MODELS.md) · [Model definitions](MODELS.en.md) · [Overview PDF](figures/overview.pdf) · [Source](src/overview.py)
+
+```sh
+python3 -B src/overview.py          # read-only; Python 3.10+ standard library
+python3 -B src/overview.py --write  # regenerate the two model tables and overview; needs Matplotlib
+```
+
+从仓库根目录运行。默认模式核对读出增益、双臂半功阈值和七比特配对。`--write` 只更新 `data/front.csv`、`data/shells.csv` 与 `figures/overview.{png,pdf}`，其余计算和综合论文使用下面的流程。
+
+Run from the repository root. The overview is a separate calculation from the manuscript build. The read-only command checks the axial witness and transverse optimum in [reports.csv](data/reports.csv), compares the two-arm half-work threshold against the analytic capture probability in [front.csv](data/front.csv), and checks the adjacent-shell counts in [shells.csv](data/shells.csv) by exact sorting of the full spectra. The front table contains 401 equally spaced ray speeds from 0 to 2 plus the half-work crossing. The two arms and the uniform single chain in the paper have different preparations and normalizations.
+
+## 综合论文 / Main manuscript
+
 现成的 [PDF](paper/main.pdf) 和 [数据](data/) 可直接阅读。复算会刷新生成物，建议在新克隆中进行。脚本不需要私有文件或网络。Use a clean copy. No private sources or online services are required to run the calculations.
 
 ```sh

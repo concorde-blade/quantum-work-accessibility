@@ -1,91 +1,78 @@
 # Access to quantum work: information, spatial range and circuit depth
 
-[中文](README.md) · [Manuscript and proofs (12 pages)](paper/main.pdf) · [LaTeX](paper/main.tex) · [References](paper/references.bib) · [Reproduction](REPRODUCE.md)
+[中文](README.md) · [Main manuscript (PDF)](paper/main.pdf) · [Theorems and coefficients](THEORY.en.md) · [Models and data](MODELS.en.md) · [Reproduction](REPRODUCE.md) · [First boundary crossing](https://github.com/concorde-blade/quantum-information-thermodynamics)
 
-**Why can the work available in a fixed region vanish while global ergotropy is conserved?** Conservation fixes the global energy and spectrum. Local extraction also depends on whether a controller can identify an appropriate operation and reach the degrees of freedom on which it acts. We quantify the gain from a compressed environmental record and the spatial and circuit resources needed to recover a fixed fraction of the global work.
+**Why can locally accessible work decrease while global ergotropy is conserved?** Local ergotropy is the difference between a region’s mean energy and the lowest final energy attainable there. A phase record leaving the region can raise that minimum without changing the mean. In a [boundary-crossing model with zero net energy flow](https://github.com/concorde-blade/quantum-information-thermodynamics/tree/main/fixed-parameters), the regional mean energy stays at 20.65 while accessible work falls **from 0.8 to 0.5875**. Controlling the first exterior site restores the difference.
 
-| Question | Result | Proof |
-|---|---|---|
-| What is the value of a small information budget? | For a fixed finite record, the optimal gain is identically zero, linear or proportional to the square root of the budget. | [Theorem 1](paper/information.tex) |
-| Where is work accessible after the initial core relaxes? | Under the autonomous dynamics below, every fixed prefix loses its recoverable fraction. The required range and depth both diverge. | [Theorem 2](paper/dynamics.tex) |
-| How fast must control costs grow? | Quantitative bounds hold in time density. No divergent pointwise rate applies to the entire class of chains. | [Theorem 3](paper/bounds.tex) · [Theorem 4](paper/counterexample.tex) |
+We study two ways to recover work: read an environmental record to select a better operation, or extend control to the degrees of freedom carrying that record. Both use single-copy ergotropy, the largest mean decrease in bare energy attainable by a cyclic unitary. Preparation, measurement, control and erasure costs are accounted for separately.
 
-## Work extraction and relative entropy
+[![Three comparisons: readouts of one channel, the half-work front and an ordering reversal with an independent thermal qubit](figures/overview.png)](figures/overview.pdf)
 
-After storage ends and interactions are switched off, the ergotropy of one copy is the largest mean decrease in bare energy achievable by a cyclic unitary:
+**Figure 1. Three separate models.** Left: extra work at a common information budget. Center: the long-time profile near half recovery in the two-arm model. Right: two discrete choices of accessible region. The center and right panels use the large-system global ergotropy of their respective preparations. [Vector figure](figures/overview.pdf) · [Model definitions](MODELS.en.md) · [Calculation](src/overview.py)
 
-$$
-\mathcal W(\rho)=\operatorname{Tr}(H\rho)-\min_U\operatorname{Tr}(HU\rho U^\dagger).
-$$
+## 1. Which environmental information increases accessible work?
 
-Preparation, measurement, control, erasure and switching costs are accounted for separately. Suppose a message $Y$ induces conditional states with $\sum_y p_y\rho_{R|y}=\rho_R$. Let $\rho'_{R|y}$ denote the output of the unitary selected by message $y$. For $\beta>0$ and $\tau_R=e^{-\beta H_R}/Z_R$, the mean work obeys
+**A message has value when it changes the optimal action.** If all conditional states of positive-probability messages share an optimal unitary, the gain is zero. Otherwise, conditioning the unitary on the message strictly increases mean work.
 
-$$
-\beta\overline W=D(\rho_R\Vert\tau_R)+I(R{:}Y)-\sum_y p_yD(\rho'_{R|y}\Vert\tau_R).
-$$
+Fix a finite-dimensional system, Hamiltonian and finite classical record with positive priors. Optimize only the stochastic encoding of the record into a message. As the system–message mutual information budget B (in nats) tends to zero, the optimal gain has exactly three possible responses:
 
-Here $D$ is quantum relative entropy and information is measured in nats. The last term is $\beta$ times the mean excess free energy remaining after control. Two messages with equal mutual information can therefore yield different amounts of work. The identity gives **total work**; the gain from a message is measured relative to the best operation without it. [Derivation](paper/main.tex)
-
-## 1. Optimal response for a fixed environmental record
-
-Fix a finite-dimensional system $S$, Hamiltonian $H$ and finite classical record $X$ with positive priors $p_x$ and mean state $\sigma=\sum_x p_x\rho_x$. We optimize only the stochastic classical encoding of $X$ into a finite message $Y$, keeping the measurement fixed. With $\rho_y$ the conditional state, define
-
-$$
-G_Y=\sum_y p_y\mathcal W(\rho_y)-\mathcal W(\sigma),\qquad
-\mathcal V(B)=\sup_{X\to Y:\ I(S{:}Y)\le B}G_Y.
-$$
-
-**Theorem 1.** Call a unitary that minimizes the final energy of $\sigma$ a blind optimum. Exactly one of the following cases holds:
-
-| Criterion on the original branches | Optimal gain |
+| Criterion on the original branches | Optimal feedback gain |
 |---|---|
-| All branches share an optimal unitary. | Zero at every budget |
-| There is no common optimum, but on each branch all blind optima give the same final energy. | $CB+o(B)$ with $0<C<\infty$ |
-| On some branch two blind optima give different final energies. | $r_*\sqrt{2B}+O(B)$ with $r_*>0$ |
+| All branches share an optimum. | Zero at every budget |
+| No common optimum exists, but on each branch all optima for the mean state give the same final energy. | Linear, with leading term C × B |
+| On some branch two optima for the mean state give different final energies. | Square root, with leading term r<sub>∗</sub> × √(2B) |
 
-The last two rows describe $B\downarrow0$. In the square-root case, a small conditional displacement separates the final energies of otherwise equivalent operations at first order, while its information cost is second order. [Coefficients and proof](paper/information.tex)
+Both nonzero coefficients are determined by the record and the Hamiltonian. [Theorem 1 and exact coefficients](THEORY.en.md#coefficients) · [Proof and encoders](paper/information.tex)
 
-![Left: two readouts of one qutrit channel. Right: recoverable work on fixed prefixes of a uniform XX chain.](figures/evidence.png)
+## 2. How different can two readouts of one channel be?
 
-**Left panel: two readouts of one channel.** In the qutrit example, the reduced channel, branch spectra and full-record gain $2/17$ coincide. At $10^{-6}$ nat, a feasible axial encoding (solid) yields about **210.6 times** the optimal transverse gain (dashed). Both gains tend to zero with the budget. [Posteriors at 121 budgets](data/reports.csv)
+**The gain ratio is about 210.6 at 10⁻⁶ nat.** The two measurements in Fig. 1a have identical reduced channels, branch spectra and full-record gains. A feasible axial encoding yields about 0.000248525 gap units of extra work, compared with the optimal transverse gain of 0.00000118022. The former attains the square-root leading term; the latter is linear. The ratio diverges as the budget falls, even as both gains vanish.
 
-## 2. Core relaxation and spatial access
+[Qutrit model and equations](MODELS.en.md#readout) · [Posteriors at 121 budgets](data/reports.csv)
 
-Consider a half-chain of equal-gap qubits with a thermal product background of excitation probability $0<q<1/2$. Initially a finite core $C$ contains the entire perturbation, $[\rho_C,H_C]=0$, and the exterior is thermal and independent of the core. Storage is autonomous, conserves bare energy and preserves the background. Take the thermodynamic limit at fixed time and fixed region before the long-time limit.
+## 3. Do identical occupation histories imply the same recovery speed?
 
-**Theorem 2.** Suppose the thermodynamic limit of the initial global ergotropy is $\mathcal W_*>0$. If the joint state of the entire initial core converges in trace norm to its thermal state as $t\to\infty$, every fixed prefix does too. For any fixed prefix length $m$, target fraction $0<\eta<1$ and terminal readout width $\ell<\infty$,
+**A phase switch changes the range for half recovery from bounded to linear in time.** Every history of projective occupation measurements has the same probability in both settings of the two-arm model. With the switch off, control of the source and the first two sites per arm suffices. With it on, the minimum number of sites per arm divided by flight time tends to **1.91407099…** (Fig. 1b).
 
-$$
-\frac{\mathcal W_m(t)}{\mathcal W_*}\longrightarrow0,\qquad
-R_\eta(t)\longrightarrow\infty,\qquad D_\eta(t;\ell)\longrightarrow\infty.
-$$
+The uniform XX half-chain in the main manuscript has a half-recovery speed of **1.9676364…** and preserves the full instantaneous occupation distribution. The two speeds correspond to different preparations and geometries.
 
-$R_\eta$ is the shortest prefix that yields $\eta\mathcal W_*$. When the final unitary acts only on the first $\ell$ sites, $D_\eta$ is the minimum preprocessing depth. Each layer consists of disjoint nearest-neighbor two-qubit gates conserving the pair’s bare energy. The baseline allows no feedback. The backward cone gives $D_\eta\ge\max(0,R_\eta-\ell)$. [Dynamics and proof](paper/dynamics.tex)
+[Two-arm threshold](MODELS.en.md#front) · [Limiting profile](data/front.csv) · [Single-chain analysis](paper/chain.tex) · [Single-chain data](data/radii.csv)
 
-**Right panel: uniform XX chain.** At $q=1/4$ and coherence strength $s=2/3$, the full instantaneous occupation distribution stays unchanged. Local work depends on how much of two coherent modes lies in the controlled region. For this preparation, $R_{1/2}(t)/t\to1.9676364\ldots$. The plot uses 256 sites; the limiting speed follows from the half-chain equation. [Model](paper/chain.tex) · [Prefix work](data/prefix.csv) · [Ranges](data/radii.csv) · [Speeds](data/speeds.csv)
+## 4. Do equivalent records yield the same work?
 
-## 3. Lower bounds on control costs and sparse returns
+**Two readouts can simulate each other but yield different work because their phase information occupies different energy shells.** In the seven-qubit model, both layouts have the same distribution of phase reliability. An independent thermal qubit creates more exchange partners in adjacent shells for layout P than for Q, reversing their ordering (Fig. 1c).
 
-**Theorem 3: bounds in time density.** Under the pointwise relaxation assumption in Theorem 2, with no prescribed decay rate,
+| Accessible region | Normalized work, P | Normalized work, Q | Ordering |
+|---|---:|---:|---|
+| Source and three bath qubits | 0 | 4/27 | Q above P |
+| One additional independent thermal qubit | 4/9 | 28/81 | P above Q |
 
-$$
-R_\eta(t)\gtrsim\log\log t,\qquad D_\eta(t;\ell)\gtrsim\sqrt{\frac{\log t}{\log\log t}}.
-$$
+[Shell pairing and full-spectrum sorting](MODELS.en.md#pairing) · [Exact fractions and unnormalized work](data/shells.csv)
 
-For suitable positive constants, the fraction of each window $[T,2T]$ violating either bound tends to zero. An independent spectral condition gives a stronger result: if the spectral measure of the initial perturbation has lower local dimension at least $\delta>0$ almost everywhere, both costs exceed $v\log t$ in time density for every $0<v<\delta/[2h(q)]$, where $h(q)=-q\log q-(1-q)\log(1-q)$. [Bounds and proof](paper/bounds.tex)
+## 5. Can a limited message replace spatial access and circuit depth?
 
-**Theorem 4: limits of pointwise rates.** Fix a finite readout width satisfying the [capacity condition](paper/chain.tex) $C_{\ell-2}>\eta$. For any prescribed $f(t)\to\infty$, one can choose a single nearest-neighbor chain, depending on $f$, with $\inf_j J_j>0$ and pointwise relaxation of every fixed prefix, such that along sparse times $t_k\to\infty$,
+**Below a target-dependent information threshold, the required range and depth still diverge.** The link is a relative-entropy balance. If a message preserves the mean state of the region, selecting a unitary by message gives mean work
 
-$$
-\frac{R_\eta(t_k)+D_\eta(t_k;\ell)}{f(t_k)}\longrightarrow0.
-$$
+```math
+\beta\overline W=D(\rho_R\Vert\tau_R)+I(R{:}Y)-\sum_y p_y D(\rho'_{R\mid y}\Vert\tau_R).
+```
 
-Thus pointwise divergence for each chain is compatible with the absence of a common pointwise growth rate. [Construction](paper/counterexample.tex)
+Here β is the positive inverse temperature, τ the corresponding Gibbs state and D quantum relative entropy. The first and last terms are the initial and residual excess free energies multiplied by β. The residual depends on the available controls, so equal information can yield different amounts of work.
 
-**Corollary 1: information-assisted control.** Suppose a finite message preserves the mean state on the accessible region and satisfies $I(R{:}Y)\le B_0<\beta\eta\mathcal W_*$. The divergence and lower bounds in Theorems 2 and 3 persist even when the message selects both the preprocessing and the final unitary. For circuits, the information budget must cover at least the entire backward cone. The threshold is a necessary condition for evading these bounds. [Proof](paper/bounds.tex)
+Consider autonomous, bare-energy-conserving dynamics on an equal-gap qubit half-chain. Initially the entire perturbation lies in a finite core whose state commutes with its bare Hamiltonian. The exterior is an independent, positive-temperature thermal product. If the joint core state relaxes pointwise after the thermodynamic limit, the fraction of global work accessible on any fixed prefix vanishes. At a fixed positive target fraction, both the minimum range and the nearest-neighbor energy-conserving circuit depth for fixed-width readout diverge. Quantitative growth bounds hold in time density.
 
-## Reproduction and research materials
+For a target fraction η of the global work, the same conclusions hold when a finite message preserves the mean accessible state and obeys the budget below. Both preprocessing and extraction may depend on the message. For circuits the information charge must cover at least the entire backward cone.
 
-[Instructions](REPRODUCE.md) · [Independent calculation](src/checks.py) · [Numerical residuals](data/checks.txt) · [Related work](paper/context.tex) · [BibTeX](paper/references.bib)
+```math
+I(R{:}Y)\le B_0\lt\beta\eta\mathcal W_{\ast},\qquad 0\lt\eta\lt 1.
+```
 
-The derivations, writing and verification code were prepared with AI assistance. The manuscript has not undergone independent peer review.
+[Relaxation theorem](THEORY.en.md#relaxation) · [Growth bounds and sparse returns](THEORY.en.md#bounds) · [Information threshold and control assumptions](THEORY.en.md#joint)
+
+## Research materials and reproduction
+
+- **General theory:** [12-page manuscript](paper/main.pdf) · [LaTeX](paper/main.tex) · [Related work](paper/context.tex) · [BibTeX](paper/references.bib)
+- **Model studies:** [Parameters and calculations for all three panels](MODELS.en.md) · [First-crossing classification and proofs](https://github.com/concorde-blade/quantum-information-thermodynamics/tree/main/first-crossing)
+- **Reproduction:** Run `python3 -B src/overview.py` at the repository root to check the data in Fig. 1 with only the Python 3.10+ standard library. [Rebuild the manuscript and run numerical checks](REPRODUCE.md) · [Residuals](data/checks.txt)
+
+The derivations, writing and verification code were prepared with AI assistance. The research manuscript has not undergone independent peer review.
