@@ -11,7 +11,7 @@
 After storage ends and interactions are switched off, the ergotropy of one copy is the largest mean decrease in bare energy achievable by a cyclic unitary:
 
 ```math
-\mathcal W(\rho)=\operatorname{Tr}(H\rho)-\min_U\operatorname{Tr}(HU\rho U^\dagger).
+\mathcal W(\rho)=\mathrm{Tr}(H\rho)-\min_U\mathrm{Tr}(HU\rho U^\dagger).
 ```
 
 Preparation, measurement, control, erasure and switching costs are accounted for separately. Suppose a message $`Y`$ induces conditional states with $`\sum_y p_y\rho_{R\mid y}=\rho_R`$. Let $`\rho'_{R\mid y}`$ denote the output of the unitary selected by message $`y`$. For $`\beta\gt 0`$ and $`\tau_R=e^{-\beta H_R}/Z_R`$, the mean work obeys
@@ -70,16 +70,16 @@ Hence $`G\sim\varepsilon\sqrt{B/2}`$. The weak signal distinguishes two operatio
 
 ### Exact leading coefficients
 
-Write $`K=U^\dagger H U`$ and $`P(M)=\min_K\operatorname{Tr}(KM)`$. Let $`\mathcal K(M)`$ be the set of final-energy observables attaining the minimum. In the linear case, choose any $`K_0\in\mathcal K(\sigma)`$. Then
+Write $`K=U^\dagger H U`$ and $`P(M)=\min_K\mathrm{Tr}(KM)`$. Let $`\mathcal K(M)`$ be the set of final-energy observables attaining the minimum. In the linear case, choose any $`K_0\in\mathcal K(\sigma)`$. Then
 
 ```math
-C=\sup_{M\in\operatorname{conv}\{\rho_x\},\ M\ne\sigma}
-\frac{\operatorname{Tr}(K_0 M)-P(M)}{D(M\Vert\sigma)}.
+C=\sup_{M\in\mathrm{conv}\{\rho_x\},\ M\ne\sigma}
+\frac{\mathrm{Tr}(K_0 M)-P(M)}{D(M\Vert\sigma)}.
 ```
 
 The supremum runs over all attainable posterior states. A low-probability message can select a posterior far from the mean, so a local expansion alone need not give the linear coefficient.
 
-In the square-root case let $`T`$ be the real span of all $`\rho_x-\sigma`$. On the support of the mean state, use the relative-entropy metric $`g(A,B)=\operatorname{Tr}(A\,\mathrm d\log_\sigma[B])`$. For each blind optimum, define $`b_K\in T`$ by $`g(b_K,A)=-\operatorname{Tr}(KA)`$. The leading term is determined by the radius of the smallest enclosing ball:
+In the square-root case let $`T`$ be the real span of all $`\rho_x-\sigma`$. On the support of the mean state, use the relative-entropy metric $`g(A,B)=\mathrm{Tr}(A\,\mathrm d\log_\sigma[B])`$. For each blind optimum, define $`b_K\in T`$ by $`g(b_K,A)=-\mathrm{Tr}(KA)`$. The leading term is determined by the radius of the smallest enclosing ball:
 
 ```math
 r_{\ast}=\min_{b\in T}\max_{K\in\mathcal K(\sigma)}\|b_K-b\|_g.

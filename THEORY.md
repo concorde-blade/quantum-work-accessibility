@@ -11,7 +11,7 @@
 存储结束并关闭相互作用后，单份态 $`\rho`$ 的可提取功（ergotropy）是循环幺正能实现的最大平均裸能量下降：
 
 ```math
-\mathcal W(\rho)=\operatorname{Tr}(H\rho)-\min_U\operatorname{Tr}(HU\rho U^\dagger).
+\mathcal W(\rho)=\mathrm{Tr}(H\rho)-\min_U\mathrm{Tr}(HU\rho U^\dagger).
 ```
 
 制备、测量、控制、擦除和开关成本另计。设消息 $`Y`$ 对应的条件态满足 $`\sum_y p_y\rho_{R\mid y}=\rho_R`$，按消息选择幺正后得到 $`\rho'_{R\mid y}`$。对于 $`\beta\gt 0`$ 和热态 $`\tau_R=e^{-\beta H_R}/Z_R`$，平均取功量满足
@@ -70,16 +70,16 @@ G=\varepsilon\delta,\qquad B=\log 2-h(1/2+\delta)=2\delta^2+O(\delta^4).
 
 ### 两个非零首项系数
 
-令 $`K=U^\dagger H U`$，$`P(M)=\min_K\operatorname{Tr}(KM)`$，以 $`\mathcal K(M)`$ 表示达到最小值的全部末能量可观测量。在线性情形中，任选 $`K_0\in\mathcal K(\sigma)`$，则
+令 $`K=U^\dagger H U`$，$`P(M)=\min_K\mathrm{Tr}(KM)`$，以 $`\mathcal K(M)`$ 表示达到最小值的全部末能量可观测量。在线性情形中，任选 $`K_0\in\mathcal K(\sigma)`$，则
 
 ```math
-C=\sup_{M\in\operatorname{conv}\{\rho_x\},\ M\ne\sigma}
-\frac{\operatorname{Tr}(K_0 M)-P(M)}{D(M\Vert\sigma)}.
+C=\sup_{M\in\mathrm{conv}\{\rho_x\},\ M\ne\sigma}
+\frac{\mathrm{Tr}(K_0 M)-P(M)}{D(M\Vert\sigma)}.
 ```
 
 上确界遍及所有可达后验态。最优编码可以低概率报告一个远离平均态的后验，因此只考察平均态附近的扰动不足以确定线性系数。
 
-在平方根情形中，令 $`T`$ 为所有 $`\rho_x-\sigma`$ 张成的实线性空间。在平均态的支撑上，用相对熵的二阶型 $`g(A,B)=\operatorname{Tr}(A\,\mathrm d\log_\sigma[B])`$ 作为内积。对每个盲最优操作，令 $`b_K\in T`$ 满足 $`g(b_K,A)=-\operatorname{Tr}(KA)`$。首项由这些向量的最小包围球半径决定：
+在平方根情形中，令 $`T`$ 为所有 $`\rho_x-\sigma`$ 张成的实线性空间。在平均态的支撑上，用相对熵的二阶型 $`g(A,B)=\mathrm{Tr}(A\,\mathrm d\log_\sigma[B])`$ 作为内积。对每个盲最优操作，令 $`b_K\in T`$ 满足 $`g(b_K,A)=-\mathrm{Tr}(KA)`$。首项由这些向量的最小包围球半径决定：
 
 ```math
 r_{\ast}=\min_{b\in T}\max_{K\in\mathcal K(\sigma)}\|b_K-b\|_g.
