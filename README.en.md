@@ -1,6 +1,10 @@
 # Access to quantum work: environmental information, spatial range and circuit depth
 
-**We develop an operational theory of access to quantum work. We show how the structure of optimal work-extraction operations determines the work value of environmental information. We also prove that under autonomous local thermalization, the spatial range and circuit depth needed to recover work can both diverge even when global ergotropy is conserved.**
+**We develop an operational theory of access to quantum work. We characterize the conditions for recovering extractable work in terms of environmental information, spatial range and circuit depth.**
+
+**For a fixed finite classical record of the environment, we prove that the optimal gain in work from feedback has exactly three possible behaviors at small information budgets: it vanishes identically, scales linearly with the budget or scales as its square root. The structure of optimal work-extraction operations determines which behavior occurs.**
+
+**For a class of quantum many-body systems with autonomous, local, energy-conserving dynamics, we further prove that thermalization of the initially perturbed region suffices for ergotropy to vanish asymptotically in every fixed finite region, while global ergotropy remains constant. The minimum spatial range and the minimum local circuit depth needed to recover any fixed fraction of the global ergotropy both diverge with time.**
 
 [中文](README.md) · [Manuscript (PDF)](paper/main.pdf) · [Theorems and proofs](THEORY.en.md) · [Models and data](MODELS.en.md) · [Reproduction](REPRODUCE.md)
 
