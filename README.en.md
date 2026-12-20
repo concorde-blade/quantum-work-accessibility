@@ -1,78 +1,35 @@
-# Access to quantum work: information, spatial range and circuit depth
+# Access to quantum work: environmental information, spatial range and circuit depth
 
-[中文](README.md) · [Main manuscript (PDF)](paper/main.pdf) · [Theorems and coefficients](THEORY.en.md) · [Models and data](MODELS.en.md) · [Reproduction](REPRODUCE.md) · [First boundary crossing](https://github.com/concorde-blade/quantum-information-thermodynamics)
+**We develop an operational theory of access to quantum work. We show how the structure of optimal work-extraction operations determines the work value of environmental information. We also prove that under autonomous local thermalization, the spatial range and circuit depth needed to recover work can both diverge even when global ergotropy is conserved.**
 
-**Why can locally accessible work decrease while global ergotropy is conserved?** Local ergotropy is the difference between a region’s mean energy and the lowest final energy attainable there. A phase record leaving the region can raise that minimum without changing the mean. In a [boundary-crossing model with zero net energy flow](https://github.com/concorde-blade/quantum-information-thermodynamics/tree/main/fixed-parameters), the regional mean energy stays at 20.65 while accessible work falls **from 0.8 to 0.5875**. Controlling the first exterior site restores the difference.
+[中文](README.md) · [Manuscript (PDF)](paper/main.pdf) · [Theorems and proofs](THEORY.en.md) · [Models and data](MODELS.en.md) · [Reproduction](REPRODUCE.md)
 
-We study two ways to recover work: read an environmental record to select a better operation, or extend control to the degrees of freedom carrying that record. Both use single-copy ergotropy, the largest mean decrease in bare energy attainable by a cyclic unitary. Preparation, measurement, control and erasure costs are accounted for separately.
+## Why can local ergotropy vanish while global ergotropy is conserved?
 
-[![Three comparisons: readouts of one channel, the half-work front and an ordering reversal with an independent thermal qubit](figures/overview.png)](figures/overview.pdf)
+**1. How much extra work can environmental information yield?** We prove a **trichotomy for the work value of information**. For a finite-dimensional system and a fixed finite classical record, the optimal gain as the information budget $`B\to0`$ is identically zero, linear in $`B`$, or proportional to $`\sqrt B`$ to leading order. The square-root response occurs exactly when the record distinguishes operations tied on the mean state.
 
-**Figure 1. Three separate models.** Left: extra work at a common information budget. Center: the long-time profile near half recovery in the two-arm model. Right: two discrete choices of accessible region. The center and right panels use the large-system global ergotropy of their respective preparations. [Vector figure](figures/overview.pdf) · [Model definitions](MODELS.en.md) · [Calculation](src/overview.py)
+[Criteria](THEORY.en.md#response) · [Exact coefficients](THEORY.en.md#coefficients) · [One-qubit example](THEORY.en.md#qubit) · [Proof](paper/information.tex)
 
-## 1. Which environmental information increases accessible work?
+**2. How far must control extend, and how deep must the circuit be?** For an autonomous energy-conserving half-chain, we prove that if the entire finite core containing the initial perturbation thermalizes, the fraction of work accessible in any fixed region vanishes. To recover a fixed positive fraction of global ergotropy, **both the control range and the circuit depth before a fixed-width readout must diverge**.
 
-**A message has value when it changes the optimal action.** If all conditional states of positive-probability messages share an optimal unitary, the gain is zero. Otherwise, conditioning the unitary on the message strictly increases mean work.
+[Relaxation theorem](THEORY.en.md#relaxation) · [Lower bounds and sparse returns](THEORY.en.md#bounds) · [Information-assisted control](THEORY.en.md#joint)
 
-Fix a finite-dimensional system, Hamiltonian and finite classical record with positive priors. Optimize only the stochastic encoding of the record into a message. As the system–message mutual information budget B (in nats) tends to zero, the optimal gain has exactly three possible responses:
+**3. How much information does it take to recover 99% rather than 100%?** In a spin model with three possible rotation angles, we prove that as the rotation amplitude $`t`$ vanishes, recovering any fixed fraction strictly between zero and one costs $`\Theta(t^4)`$ in system–message mutual information. **Exact recovery costs $`\Theta(t^2)`$.**
 
-| Criterion on the original branches | Optimal feedback gain |
-|---|---|
-| All branches share an optimum. | Zero at every budget |
-| No common optimum exists, but on each branch all optima for the mean state give the same final energy. | Linear, with leading term C × B |
-| On some branch two optima for the mean state give different final energies. | Square root, with leading term r<sub>∗</sub> × √(2B) |
+[Model, scaling laws and proof sketch](THEORY.en.md#recovery)
 
-Both nonzero coefficients are determined by the record and the Hamiltonian. [Theorem 1 and exact coefficients](THEORY.en.md#coefficients) · [Proof and encoders](paper/information.tex)
+## Quantitative results
 
-## 2. How different can two readouts of one channel be?
+| Research question | Our result | Derivation and data |
+|---|---|---|
+| Can lost work be recovered without an energy inflow? | The first four qubits retain a mean energy of 1.65. Reading the fifth qubit and applying feedback raises the work **from 0.5875 to 0.8000**, matching joint control of all five. | [Five qubits](MODELS.en.md#five) |
+| How different can two readouts of one channel be? | With identical full-record information and gain, the optimal gains differ by a factor of **2,105.75** at 10⁻⁸ nat. Both vanish as the budget tends to zero, but their ratio diverges. | [Optima at five budgets](MODELS.en.md#optima) |
+| Can access to more sites substitute for information? | Two reports match in system posteriors and both mutual informations. With a larger region, the gain from one report **falls by 25%** while the other **rises by 26.97%**. | [Two-qubit test](MODELS.en.md#joint-gain) |
+| Do identical occupation histories imply the same recovery speed? | With the source controlled, a phase switch changes the range needed for half recovery from at most two sites per arm to linear growth at **1.91407 sites per arm per unit time**. | [Work front](MODELS.en.md#front) |
+| Do equivalent records yield the same work? | Access to one independent thermal qubit reverses the ordering of two layouts. Their normalized work changes from **0 and 4/27** to **4/9 and 28/81**, respectively. | [Energy shells](MODELS.en.md#pairing) |
 
-**The gain ratio is about 210.6 at 10⁻⁶ nat.** The two measurements in Fig. 1a have identical reduced channels, branch spectra and full-record gains. A feasible axial encoding yields about 0.000248525 gap units of extra work, compared with the optimal transverse gain of 0.00000118022. The former attains the square-root leading term; the latter is linear. The ratio diverges as the budget falls, even as both gains vanish.
+[![Left: readouts of one channel. Center: two-arm work front. Right: ordering reversal from energy-shell pairing.](figures/overview.png)](figures/overview.pdf)
 
-[Qutrit model and equations](MODELS.en.md#readout) · [Posteriors at 121 budgets](data/reports.csv)
+**Panels a–c:** Environmental readout, work front and energy-shell pairing. The [feasible axial encoding in panel a](MODELS.en.md#readout) gives a lower bound on the ratio of optimal gains.
 
-## 3. Do identical occupation histories imply the same recovery speed?
-
-**A phase switch changes the range for half recovery from bounded to linear in time.** Every history of projective occupation measurements has the same probability in both settings of the two-arm model. With the switch off, control of the source and the first two sites per arm suffices. With it on, the minimum number of sites per arm divided by flight time tends to **1.91407099…** (Fig. 1b).
-
-The uniform XX half-chain in the main manuscript has a half-recovery speed of **1.9676364…** and preserves the full instantaneous occupation distribution. The two speeds correspond to different preparations and geometries.
-
-[Two-arm threshold](MODELS.en.md#front) · [Limiting profile](data/front.csv) · [Single-chain analysis](paper/chain.tex) · [Single-chain data](data/radii.csv)
-
-## 4. Do equivalent records yield the same work?
-
-**Two readouts can simulate each other but yield different work because their phase information occupies different energy shells.** In the seven-qubit model, both layouts have the same distribution of phase reliability. An independent thermal qubit creates more exchange partners in adjacent shells for layout P than for Q, reversing their ordering (Fig. 1c).
-
-| Accessible region | Normalized work, P | Normalized work, Q | Ordering |
-|---|---:|---:|---|
-| Source and three bath qubits | 0 | 4/27 | Q above P |
-| One additional independent thermal qubit | 4/9 | 28/81 | P above Q |
-
-[Shell pairing and full-spectrum sorting](MODELS.en.md#pairing) · [Exact fractions and unnormalized work](data/shells.csv)
-
-## 5. Can a limited message replace spatial access and circuit depth?
-
-**Below a target-dependent information threshold, the required range and depth still diverge.** The link is a relative-entropy balance. If a message preserves the mean state of the region, selecting a unitary by message gives mean work
-
-```math
-\beta\overline W=D(\rho_R\Vert\tau_R)+I(R{:}Y)-\sum_y p_y D(\rho'_{R\mid y}\Vert\tau_R).
-```
-
-Here β is the positive inverse temperature, τ the corresponding Gibbs state and D quantum relative entropy. The first and last terms are the initial and residual excess free energies multiplied by β. The residual depends on the available controls, so equal information can yield different amounts of work.
-
-Consider autonomous, bare-energy-conserving dynamics on an equal-gap qubit half-chain. Initially the entire perturbation lies in a finite core whose state commutes with its bare Hamiltonian. The exterior is an independent, positive-temperature thermal product. If the joint core state relaxes pointwise after the thermodynamic limit, the fraction of global work accessible on any fixed prefix vanishes. At a fixed positive target fraction, both the minimum range and the nearest-neighbor energy-conserving circuit depth for fixed-width readout diverge. Quantitative growth bounds hold in time density.
-
-For a target fraction η of the global work, the same conclusions hold when a finite message preserves the mean accessible state and obeys the budget below. Both preprocessing and extraction may depend on the message. For circuits the information charge must cover at least the entire backward cone.
-
-```math
-I(R{:}Y)\le B_0\lt\beta\eta\mathcal W_{\ast},\qquad 0\lt\eta\lt 1.
-```
-
-[Relaxation theorem](THEORY.en.md#relaxation) · [Growth bounds and sparse returns](THEORY.en.md#bounds) · [Information threshold and control assumptions](THEORY.en.md#joint)
-
-## Research materials and reproduction
-
-- **General theory:** [12-page manuscript](paper/main.pdf) · [LaTeX](paper/main.tex) · [Related work](paper/context.tex) · [BibTeX](paper/references.bib)
-- **Model studies:** [Parameters and calculations for all three panels](MODELS.en.md) · [First-crossing classification and proofs](https://github.com/concorde-blade/quantum-information-thermodynamics/tree/main/first-crossing)
-- **Reproduction:** Run `python3 -B src/overview.py` at the repository root to check the data in Fig. 1 with only the Python 3.10+ standard library. [Rebuild the manuscript and run numerical checks](REPRODUCE.md) · [Residuals](data/checks.txt)
-
-The derivations, writing and verification code were prepared with AI assistance. The research manuscript has not undergone independent peer review.
+[Manuscript source](paper/main.tex) · [References](paper/references.bib) · [Vector figure](figures/overview.pdf) · [First boundary crossing](https://github.com/concorde-blade/quantum-information-thermodynamics)

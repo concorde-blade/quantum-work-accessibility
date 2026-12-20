@@ -1,5 +1,16 @@
 # Reproduction / 复算说明
 
+## 首页定量结果 / Numerical results in the README
+
+```sh
+python3 -B src/examples.py          # read-only; Python 3.10+ standard library
+python3 -B src/examples.py --write  # regenerate data/readout_optima.csv only
+```
+
+[复算程序](src/examples.py)以有理数核对[五比特模型](MODELS.md#five)的三个功值，分别求解[五档预算下的两侧最优增益](MODELS.md#optima)，并对[两比特报告](MODELS.md#joint-gain)重新求根、匹配互信息和排序。三转角模型的[渐近阶推导](THEORY.md#recovery)与这些有限数值检验分列。
+
+Run from the repository root. The script uses exact fractions for the [five-qubit spectra](MODELS.en.md#five) and 55-digit decimal arithmetic for the [optimal readout gains](MODELS.en.md#optima) and [matched reports](MODELS.en.md#joint-gain). In [readout_optima.csv](data/readout_optima.csv), `z_low`, `z_high` and `prob_low` give the two axial posterior polarizations and the probability of the first. `r` is the transverse posterior radius. The script compares the realized axial gain with a dual upper bound. These five **ratios of optima** differ from the **lower bounds** in panel a and `reports.csv` below. The [three-angle scaling argument](THEORY.en.md#recovery) is analytical.
+
 ## 项目总览图 / Project overview figure
 
 [中文模型说明](MODELS.md) · [Model definitions](MODELS.en.md) · [Overview PDF](figures/overview.pdf) · [Source](src/overview.py)

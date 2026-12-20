@@ -1,8 +1,10 @@
-# Information, relaxation and control depth: theorem guide
+# Information, local thermalization and the cost of recovery
 
 [Project overview](README.en.md) · [中文](THEORY.md) · [Manuscript (12 pages)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Model comparisons](MODELS.en.md) · [Reproduction](REPRODUCE.md)
 
-The manuscript treats two optimization problems. With a fixed region, which feedback operation should a report select? With fixed terminal access, how much of the chain must the controller reach? The same energy balance applies to both.
+[Trichotomy](#response) · [One qubit](#qubit) · [Exact coefficients](#coefficients) · [Relaxation](#relaxation) · [Lower bounds](#bounds) · [Information threshold](#joint) · [Partial and exact recovery](#recovery)
+
+<a id="balance"></a>
 
 ## Work extraction and relative entropy
 
@@ -19,6 +21,8 @@ Preparation, measurement, control, erasure and switching costs are accounted for
 ```
 
 Here $`D`$ is quantum relative entropy and information is measured in nats. The last term is $`\beta`$ times the mean excess free energy remaining after control. Two messages with equal mutual information can therefore yield different amounts of work. The identity gives **total work**; the gain from a message is measured relative to the best operation without it. [Derivation](paper/main.tex)
+
+Allahverdyan, Balian and Nieuwenhuizen (2004) studied maximum work extraction from finite quantum systems. Francica et al. (2017) studied extraction assisted by measurement and feedback. Here we fix the record and optimize the gain under a mutual information budget. [References](paper/references.bib)
 
 <a id="response"></a>
 
@@ -41,6 +45,27 @@ G_Y=\sum_y p_y\mathcal W(\rho_y)-\mathcal W(\sigma),\qquad
 
 The last two rows describe $`B\downarrow0`$. In the square-root case, a small conditional displacement separates the final energies of otherwise equivalent operations at first order, while its information cost is second order. [Coefficients and proof](paper/information.tex)
 
+**When does a given report help?** The gain is strictly positive if and only if no operation is optimal for every positive-probability message state. A report preserves the entire gain of the original record if and only if all positive-weight branches pooled by each message share an optimum. Different messages may use different optima. The two tests compare the report with no information and with complete information, respectively. [Optimal actions and residual loss](paper/information.tex)
+
+<a id="qubit"></a>
+
+### Why does a weak signal yield a square-root gain?
+
+A qubit of gap $`\varepsilon`$ starts in its ground or excited state with equal probability. The environment stores the preparation label. Without a message, both a flip and the identity give zero work. Two equiprobable messages update the excitation probability to $`1/2+\delta`$ and $`1/2-\delta`$, with $`0\lt\delta\lt1/2`$.
+
+| Message | Conditional excitation probability (δ = 0.01) | Optimal action | Conditional mean work (gap units) |
+|---|---:|---|---:|
+| Plus | 51% | Flip | 0.02 |
+| Minus | 49% | Do nothing | 0 |
+
+Flipping only in the first case yields **0.01 gap units** on average. With $`h`$ the binary entropy in nats,
+
+```math
+G=\varepsilon\delta,\qquad B=\log 2-h(1/2+\delta)=2\delta^2+O(\delta^4).
+```
+
+Hence $`G\sim\varepsilon\sqrt{B/2}`$. The weak signal distinguishes two operations tied on the mean state. Work changes at first order in the posterior displacement, while information costs enter at second order.
+
 <a id="coefficients"></a>
 
 ### Exact leading coefficients
@@ -60,7 +85,7 @@ In the square-root case let $`T`$ be the real span of all $`\rho_x-\sigma`$. On 
 r_{\ast}=\min_{b\in T}\max_{K\in\mathcal K(\sigma)}\|b_K-b\|_g.
 ```
 
-This radius is positive exactly when some branch distinguishes two blind optima. The construction attaining the leading term preserves the original label prior. [Coefficients, upper bounds and attainability](paper/information.tex)
+Writing the leading term as $`A\sqrt B`$ gives $`A=\sqrt2\,r_{\ast}`$. This radius is positive exactly when some branch distinguishes two blind optima. The construction attaining the leading term preserves the original label prior. [Coefficients, upper bounds and attainability](paper/information.tex)
 
 ![Left: two readouts of one qutrit channel. Right: recoverable work on fixed prefixes of a uniform XX chain.](figures/evidence.png)
 
@@ -106,6 +131,49 @@ Thus pointwise divergence for each chain is compatible with the absence of a com
 <a id="joint"></a>
 
 **Corollary 1: information-assisted control.** Suppose a finite message preserves the mean state on the accessible region and satisfies $`I(R{:}Y)\le B_0\lt \beta\eta\mathcal W_{\ast}`$. The divergence and lower bounds in Theorems 2 and 3 persist even when the message selects both the preprocessing and the final unitary. For circuits, the information budget must cover at least the entire backward cone. The threshold is a necessary condition for evading these bounds. [Proof](paper/bounds.tex)
+
+<a id="recovery"></a>
+
+## 4. Additional result: the costs of partial and exact recovery
+
+**Learning whether a rotation occurred recovers almost all the lost work. Exact recovery also requires its direction.** Here the preparation varies with the rotation amplitude $`t`$. In Theorem 1 the preparation is fixed and only the budget varies.
+
+### Target and scaling laws
+
+Let $`Z=0,+1,-1`$ with probabilities $`1-p,p/2,p/2`$, where $`0\lt p\lt1`$ is fixed. The environment records $`Z`$ and the rotation angle is $`tZ`$. Write $`L(t)`$ for the work lost by forgetting the record and $`I_\eta(t)`$ for the least system–message mutual information that recovers at least $`\eta L(t)`$. For the spin-$`n/2`$ model below, fix $`n\ge4`$ and take $`t\downarrow0`$:
+
+| Recovery target | Minimum mutual information |
+|---|---|
+| Any fixed $`0\lt\eta\lt1`$, including 50%, 90%, 99% and 99.999% | $`I_\eta(t)=\Theta(t^4)`$ |
+| Exactly 100% | $`I_1(t)=I(S{:}Z)=\Theta(t^2)`$ |
+
+Thus $`I_1(t)/I_{0.99}(t)=\Theta(t^{-2})`$. The first row holds for a fixed fraction. If the target approaches 100% with the perturbation, its rate of approach also matters.
+
+### Preparation and proof sketch
+
+The ground space has dimension two. The excited shell has unit gap and carries spin $`n/2`$. Let $`f_j`$ be the normalized symmetric basis vector with $`j`$ excitations, and let $`R_\theta`$ be a real planar rotation through $`\theta/2`$. Set $`\psi_\theta=R_\theta^{\otimes n}f_0`$, $`\phi_\theta=R_\theta^{\otimes n}f_n`$ and $`c=1/(2n+3)`$. The conditional state is
+
+```math
+\rho_\theta=\tfrac{c}{2} I_2\oplus c\left(2I_{n+1}+\psi_\theta\psi_\theta^\dagger-\phi_\theta\phi_\theta^\dagger\right).
+```
+
+**Exact recovery.** Spectral sorting sends a two-dimensional subspace of the excited shell to the ground space. An optimal plane for angle $`\theta`$ must contain $`\psi_\theta`$ and be orthogonal to $`\phi_\theta`$. For distinct small angles, $`\lvert\langle\psi_\theta,\phi_{\theta'}\rangle\rvert=\lvert\sin((\theta-\theta')/2)\rvert^n\gt0`$. No two branches can share a message. Exact recovery therefore requires the full label and costs $`I(S{:}Z)`$.
+
+**Partial recovery.** Put $`x=\sin^2(t/2)`$ and $`N=\binom{n}{2}`$. Each posterior is determined by $`m=\mathbb E[Z\mid Y]`$ and $`r=\mathbb E[Z^2\mid Y]`$. The odd and even components of the posterior state relative to the mean carry coefficients $`m`$ and $`r-p`$, in matrix directions of sizes $`\Theta(\sqrt{x})`$ and $`\Theta(x)`$, respectively. The states stay uniformly full rank. The quadratic expansion of relative entropy gives
+
+```math
+I(S{:}Y)\asymp x\,\mathbb E[m^2]+x^2\,\mathbb E[(r-p)^2].
+```
+
+The report $`Y=Z^2`$ has $`m=0`$ and costs $`\Theta(x^2)`$. For the nonzero rotations the plane spanned by $`\psi_t,\psi_{-t}`$ leaves only $`O(x^{n-1})`$ residual loss. In comparison, $`L(t)\sim cNp(1-p)x^2`$, so this report attains every fixed fraction below one for sufficiently small angles.
+
+**Lower bound.** A cost of $`o(x^2)`$ forces the posterior $`(m,r)`$ to converge in probability to the prior $`(0,p)`$. Near this prior, the first three coordinates of $`\psi_{tZ}`$ expand to leading orders as $`1-nxZ^2/2`$, $`\sqrt{nx}Z`$ and $`\sqrt N x Z^2`$. The leading projection loss on the optimal plane is
+
+```math
+cN x^2\min_{a,b}\mathbb E[(Z^2-a-bZ)^2\mid Y].
+```
+
+This is the least squared error in predicting the third coordinate from the first two, with the corresponding scale factor. Higher coordinates and the projection of $`\phi_{tZ}`$ contribute at higher orders. The minimum mean squared error equals $`p(1-p)`$ at the prior and varies continuously nearby. Such a report cannot remove a fixed positive fraction of the loss. Together with the upper bound and $`x\sim t^2/4`$, this gives the two scales.
 
 ## Reproduction and research materials
 

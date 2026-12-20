@@ -1,6 +1,8 @@
-# Three controlled comparisons: from model parameters to work
+# Models and quantitative tests of access to quantum work
 
-[Project overview](README.en.md) · [中文](MODELS.md) · [General theorems](THEORY.en.md) · [Calculation](src/overview.py) · [Vector figure](figures/overview.pdf)
+[Project overview](README.en.md) · [中文](MODELS.md) · [General theorems](THEORY.en.md) · [Headline results](src/examples.py) · [Figure calculation](src/overview.py) · [Vector figure](figures/overview.pdf)
+
+[Five qubits](#five) · [Optimal readout gains](#optima) · [Two-arm front](#front) · [Shell pairing](#pairing) · [Region and feedback gain](#joint-gain)
 
 ![Three comparisons: readout, phase propagation and energy-shell pairing](figures/overview.png)
 
@@ -31,6 +33,38 @@ B=p[f(r)-f(m)],\qquad \mathcal V_{\perp}=p(r-m)/2.
 At one millionth of a nat, the gains are 0.000248525 and 0.00000118022. Their ratio before rounding is **210.575834…**. The numerator is an attainable axial gain and the denominator is the transverse optimum. This also lower-bounds the ratio of the two optimal gains.
 
 [Construction and transverse optimality](paper/information.tex) · [121 budgets](data/reports.csv) · [Independent matrix calculation](src/checks.py)
+
+<a id="optima"></a>
+
+### One channel: optimizing each readout separately
+
+**Even when the reduced channel and the full-record gain agree, the ratio of partial-information gains can grow without bound.** Both measurements preserve the input spectrum on each branch and have the same mean state. Their full-record mutual information is therefore the same, $`p[f(0.8)-f(m)]`$. The equal-probability axial encoding in panel a attains the leading square-root term. Here we also optimize the message probabilities.
+
+| Budget (nat) | Optimal axial gain | Optimal transverse gain | Ratio of optima |
+|---:|---:|---:|---:|
+| 10⁻² | 2.47638 × 10⁻² | 1.11959 × 10⁻² | 2.21 |
+| 10⁻³ | 7.85626 × 10⁻³ | 1.17363 × 10⁻³ | 6.69 |
+| 10⁻⁴ | 2.48516 × 10⁻³ | 1.17956 × 10⁻⁴ | 21.07 |
+| 10⁻⁶ | 2.48525 × 10⁻⁴ | 1.18022 × 10⁻⁶ | **210.58** |
+| 10⁻⁸ | 2.48525 × 10⁻⁵ | 1.18022 × 10⁻⁸ | **2,105.75** |
+
+**Transverse optimum.** Every posterior radius is at least $`m`$. Convexity of $`f`$ bounds the mean radius. Two posteriors of the same radius with opposite transverse displacements attain the bound, giving the transverse curve of panel a.
+
+**Axial optimum.** Write $`z\in[-0.8,0.8]`$ for the signed posterior polarization and set $`L(z)=\max(m,\lvert z\rvert)`$. Spectral sorting gives gain $`p[\mathbb E L(z)-m]/2`$, subject to $`\mathbb E z=m`$ and $`\mathbb E f(z)\le f(m)+B/p`$. At each tabulated budget choose $`s\gt0`$ and $`a\ge0`$ such that
+
+```math
+\log\cosh(a+s)-\log\cosh a=ms.
+```
+
+Apply $`xz-f(z)\le\log\cosh x`$ with $`x=a,a+s,a-s`$ to bound all three branches of the maximum simultaneously:
+
+```math
+sL(z)+az-f(z)\le\log\cosh(a+s).
+```
+
+Equality holds at $`z_-=\tanh a`$ and $`z_+=\tanh(a+s)`$. Assign probability $`q=(z_+-m)/(z_+-z_-)`$ to the lower point and solve $`q f(z_-)+(1-q)f(z_+)=f(m)+B/p`$. All five solutions satisfy $`0\lt z_-\lt m\lt z_+\lt0.8`$. The two-point distribution preserves the prior, spends the budget and attains the upper bound. Thus $`p q(m-z_-)/2`$ is optimal over all encoders.
+
+[Five sets of posteriors and high-precision ratios](data/readout_optima.csv) · [Bisection and upper-bound check](src/examples.py)
 
 <a id="front"></a>
 
@@ -87,6 +121,59 @@ P initially has no adjacent pairs. It gains more from the independent qubit, rev
 
 The denominator is the large-system reference. Divide the table entries by $`214/243`$ to obtain fractions of the global ergotropy of the finite seven-qubit system. [Exact fractions and unnormalized work](data/shells.csv)
 
+<a id="five"></a>
+
+## Five qubits: reading a record matches joint control
+
+**The first four qubits retain the same mean energy.** When the phase record has been fully transferred to the fifth qubit, that energy remains 1.65. In units of the common gap, the same final state gives the following results:
+
+| Operation | Initial mean energy in the extraction region | Minimum mean final energy | Ergotropy with the stated access |
+|---|---:|---:|---:|
+| Control the first four only | 1.6500 | 1.0625 | 0.5875 |
+| Measure the fifth qubit's energy, then act on the first four | 1.6500 | 0.8500 | **0.8000** |
+| Control all five jointly | 1.9000 | 1.1000 | **0.8000** |
+
+**Final state for reproduction.** Write $`\tau=(3/4,1/4)`$. The energy label $`j=0,1`$ on the fifth qubit has probability $`\tau_j`$. Of the first four qubits, two are independent thermal qubits. The remaining pair has two orthogonal phase states in its one-excitation shell. In a common basis using these phase states, the populations on energies $`(0,1,1,2)`$ are
+
+```math
+v_0=(3,27,1,9)/40,\qquad v_1=(3,1,27,9)/40.
+```
+
+Without access to the label, average $`\sum_j\tau_j v_j`$ before taking the tensor product with the two thermal qubits. For feedback, sort the populations of $`v_j\otimes\tau^{\otimes2}`$ separately for each label, then average the minimum energies with weights $`\tau_j`$. For joint control, sort all 32 weighted entries together. In each case assign the largest populations to the lowest energies.
+
+Reading the label lowers the minimum mean final energy on the first four sites by $`17/80`$, restoring **26.5625%** of the joint ergotropy. The record selects the operation without supplying energy. A distinct [80-site boundary-crossing model](https://github.com/concorde-blade/quantum-information-thermodynamics/tree/main/fixed-parameters) gives the same work difference at regional mean energy 20.65.
+
+[Exact rational calculation](src/examples.py)
+
+<a id="joint-gain"></a>
+
+## Two qubits: a larger region can raise or lower the value of a report
+
+**Two reports agree in message probabilities, system posteriors and both mutual informations, yet expanding the region changes their gains in opposite directions.** Define $`G_R`$ as the work with feedback on region $`R`$ minus the optimum without a message on that same region.
+
+| Report | $`G_S`$ | $`G_{SA}`$ | Relative change | Total work with feedback on SA |
+|---|---:|---:|---:|---:|
+| C | 0.050000 | 0.037500 | **−25.00%** | 0.287500 |
+| D | 0.050000 | 0.063484 | **+26.97%** | 0.313484 |
+
+**Matching the information exactly.** In the order $`00,01,10,11`$, the energies are $`(0,1/2,1,3/2)`$ and the preparation probabilities are $`(1,3,3,1)/8`$. The probabilities of sending a plus sign given each preparation label are
+
+```math
+\tfrac12(1+u,1+v,1-v,1-u),\qquad v=(2/5-u)/3.
+```
+
+The two signs are equiprobable. The conditional ground-state probabilities on the system are 0.55 and 0.45. Using [the function above](#readout) $`f`$, the two mutual informations are
+
+```math
+I(S{:}Y)=f(1/10),\qquad I(SA{:}Y)=J(u)=\frac{f(u)+3f(v)}4.
+```
+
+Report C uses $`u=1/2`$. Report D uses the unique root of $`J(u)=J(1/2)`$ in $`(-0.31,-0.30)`$, approximately −0.3078743030. The residual changes sign across the interval and $`J`$ is strictly decreasing there. The system and joint mutual informations are approximately 0.00500837 and 0.03311975 nat, respectively, for either report.
+
+**Why opposite signs?** For the system alone, the gain depends on $`u+3v`$. Joint control allows the controller to sort two pairs of probabilities separately, giving $`G_{SA}=(\lvert u\rvert+3\lvert v\rvert)/16`$. The optimum without a message rises from 0 to 0.25 and both totals with feedback rise from 0.05. Only the gain relative to the corresponding no-message optimum changes in opposite directions.
+
+[Root, mutual information and spectral sorting](src/examples.py)
+
 ## Reproduction
 
-Run `python3 -B src/overview.py` from the repository root. With only the Python 3.10+ standard library, it checks three tables, locates the half-work threshold by enumerating 64 configurations and verifies shell counts by full-spectrum sorting with rational arithmetic. Add `--write` to regenerate the figure and both model tables; plotting requires Matplotlib. [Full instructions](REPRODUCE.md)
+From the repository root run `python3 -B src/examples.py` for the five-qubit feedback test, optimal readout ratios and two-qubit comparison. Run `python3 -B src/overview.py` for the figure. With only the Python 3.10+ standard library, it checks three tables, locates the half-work threshold by enumerating 64 configurations and verifies shell counts by full-spectrum sorting with rational arithmetic. Add `--write` to regenerate the figure and both model tables; plotting requires Matplotlib. [Full instructions](REPRODUCE.md)
