@@ -1,7 +1,7 @@
-\section{How fast must the range and depth grow?}\label{sec:bounds}
+\section{Lower bounds on recovery range and circuit depth}\label{sec:bounds}
 Let $h(q)=-q\log q-(1-q)\log(1-q)$ and measure time in a fixed unit. Write $z=x/\norm{x}_{2,\omega}$ and $u_t=U_tz$. In the next theorem, a density lower limit at least $a$ means that for every $v<a$ the fraction of times below $v$ tends to zero. Statements on dyadic windows $[T,2T]$ imply the corresponding density statements by summation.
 
-\begin{theorem}[Range and circuit costs]\label{thm:C}
+\begin{theorem}[Growth bounds in time density]\label{thm:C}
 Fix $0<\eta<1$ and $\ell<\infty$.
 \begin{enumerate}
 \item Under \emph{pointwise} core relaxation in Theorem~\ref{thm:B}, for every $0<v<1/(2h(q))$ the total length of times in $[T,2T]$ with $R_\eta(t)\le v\log\log T$ is at most $T^{o(1)}$. No quantitative relaxation rate is assumed.
@@ -17,8 +17,8 @@ Then the density lower limits of both $R_\eta(t)/\log t$ and $D_\eta(t;\ell)/\lo
 \end{enumerate}
 \end{theorem}
 
-\subsection{A packing argument with no mixing rate}
-The key fact is $\langle u_s,u_t\rangle=g(t-s)$. Given $b>0$, take a fixed separation $s_0$ so that its absolute value is below $b^2/8$ whenever $|t-s|\ge s_0$. For any unit vector $y$, at most a bounded number of $s_0$-separated times can satisfy $\Re\langle y,u_t\rangle\ge b/2$. Indeed for $N$ such vectors the squared norm of their sum is at least $N^2b^2/4$ and at most $N+N(N-1)b^2/8$.
+\subsection{Range bound from the dimension of the thermal subspace}
+Unitarity and time-translation invariance give $\langle u_s,u_t\rangle_\omega=g(t-s)$. We suppress the subscript $\omega$ below. Given $b>0$, take a fixed separation $s_0$ so that its absolute value is below $b^2/8$ whenever $|t-s|\ge s_0$. For any unit vector $y$, at most a bounded number of $s_0$-separated times can satisfy $\Re\langle y,u_t\rangle\ge b/2$. Indeed for $N$ such vectors the squared norm of their sum is at least $N^2b^2/4$ and at most $N+N(N-1)b^2/8$.
 
 For a projection $P$ of complex rank $M$, cover its unit ball with $\exp(O_b(M))$ balls of radius $b/4$ (compare volumes after taking a maximal separated set). When $\norm{Pu_t}\ge b$, the direction of a ball center has real overlap at least $b/2$ with $u_t$. Thus such times in any window have length at most $C_b\exp(C_b M)$, by taking a maximal $s_0$-separated set and covering by intervals of length $2s_0$. Constants can depend on the source, not on $T$ or $P$.
 
@@ -26,33 +26,33 @@ To apply this, project the $m$-site neutral operator space onto its thermal shel
 \begin{equation}\label{shellrank}
  M_m\le\sum_{|k/m-q|<a}\binom mk^2\le(m+1)\exp[2m(h(q)+e_a)],\qquad e_a\to0\quad(a\downarrow0).
 \end{equation}
-This follows from the binomial entropy bound. The omitted squared norm of $E_m u_t$ is at most $\norm z_\infty^2\Pr\{|K/m-q|\ge a\}$ with $K\sim\mathrm{Bin}(m,q)$; it vanishes uniformly by the law of large numbers and contraction of the conditional expectation. By~\eqref{projection}, success requires a constant projection norm. Take $m=\lfloor v\log\log T\rfloor$ and $a$ small enough that $M_m\le(\log T)^{1-\xi}$ for some $\xi>0$. The length bound is $T^{o(1)}$, proving part 1. In fact it holds whenever $D(\rho_m\Vert\Omega_m)$ exceeds any fixed positive threshold.
+This follows from the binomial entropy bound. The squared norm of the omitted component of $E_m u_t$ is at most $\norm z_\infty^2\Pr\{|K/m-q|\ge a\}$ with $K\sim\mathrm{Bin}(m,q)$; it vanishes uniformly by the law of large numbers and contraction of the conditional expectation. By~\eqref{projection}, extraction of $\eta\W_*$ requires a strictly positive lower bound on the projection norm, independent of $T$. Take $m=\lfloor v\log\log T\rfloor$ and $a$ small enough that $M_m\le(\log T)^{1-\xi}$ for some $\xi>0$. The length bound is $T^{o(1)}$, proving part 1. In fact it holds whenever $D(\rho_m\Vert\Omega_m)$ exceeds any fixed positive threshold.
 
-\subsection{Why depth requires a second argument}
-The cone bound~\eqref{cone} alone only gives a double logarithm. Count the distinguishable control circuits instead. At depth $d$ the backward cone has $N=O_\ell((1+d)^2)$ possible gate positions. A legal circuit is specified to constant work accuracy by a net of size at most
+\subsection{Circuit depth from a covering of admissible controls}
+Combining Eq.~\eqref{cone} with part 1 yields a double-logarithmic depth bound. A covering estimate for the admissible circuits gives a stronger bound. At depth $d$ the backward cone has $N=O_\ell((1+d)^2)$ possible gate positions. At fixed accuracy in extracted work, the admissible circuits admit a net of cardinality at most
 \begin{equation}\label{net}
  \exp\{C_{\ell,\eta}(1+d)^2\log(2+d)\}.
 \end{equation}
-Indeed each layer's matching can be encoded by occupied positions. A compact fixed-dimensional gate set has an operator-norm $\epsilon$-net with polynomial size in $1/\epsilon$ by a Euclidean volume bound; use centers in the set. Include the fixed-size final gate. Taking $\epsilon=c_{\ell,\eta}/N$, telescoping changes the pulled-back observable $Y=P^\dagger(H_\ell-V^\dagger H_\ell V)P$ by at most $\eta\W_*/2$. Its norm is at most $\ell$, independent of the support of $P$, and $\omega(Y)\le0$ by passivity. This count uses a covering of the allowed circuits~\cite{knill}.
+The occupied positions determine the matching in each layer. A compact fixed-dimensional gate set has an operator-norm $\epsilon$-net with polynomial size in $1/\epsilon$ by a Euclidean volume bound; use centers in the set. Include the fixed-size final gate. Taking $\epsilon=c_{\ell,\eta}/N$, telescoping changes the pulled-back observable $Y=P^\dagger(H_\ell-V^\dagger H_\ell V)P$ by at most $\eta\W_*/2$. Its norm is at most $\ell$, independent of the support of $P$, and $\omega(Y)\le0$ by passivity. This count uses a covering of the allowed circuits~\cite{knill}.
 
-Each net point succeeding at half target requires $\Re\langle Y,u_t\rangle_\omega\ge\eta\W_*/(2\norm{x}_{2,\omega})$. The separated-time argument bounds its total success length by a constant. Multiplying by~\eqref{net} proves part 2: taking $d_T=c\sqrt{\log T/\log\log T}$ with $c$ small gives length $O(T^{1/2})$. Shrink $c$ once when passing from windows to individual times.
+A circuit in the net that extracts at least $\eta\W_*/2$ must satisfy $\Re\langle Y,u_t\rangle_\omega\ge\eta\W_*/(2\norm{x}_{2,\omega})$. The separated-time estimate bounds the measure of such times by a constant for each circuit. A union bound using Eq.~\eqref{net} gives part 2: for $d_T=c\sqrt{\log T/\log\log T}$ and sufficiently small $c>0$, the exceptional set has measure $O(T^{1/2})$. A further reduction of $c$ accounts for replacing $T$ by $t\in[T,2T]$.
 
-\subsection{The spectral improvement}
+\subsection{Bounds from the lower local spectral dimension}
 Fix $v<\delta/(2h(q))$ positive and choose $2vh(q)<p<\delta$. For every $\varepsilon>0$, restrict $\mu$ to a set of mass at least $1-\varepsilon$ on which the small-ball upper bound with exponent $p$ starts at a common scale. Such sets exhaust full measure by~\eqref{dimension}. Every interval $I$ then has restricted mass at most $C_\varepsilon|I|^p$ by centering at a retained point. Let $z'$ be the corresponding spectral projection of $z$. For every unit vector $y$,
 \begin{equation}\label{spectral}
  T^{-1}\int_T^{2T}|\langle y,U_t z'\rangle|^2\dd t\le C'_\varepsilon T^{-p}.
 \end{equation}
 Indeed, in the cyclic spectral representation, bound the time weight by a constant times $T^{-1}e^{-(t/T)^2}$. The resulting integral kernel is proportional to $e^{-T^2(E-E')^2/4}$ on the restricted measure. Summing bands of width $1/T$ bounds its row and column integrals by $O_\varepsilon(T^{-p})$. Schur's test proves~\eqref{spectral}; this is a standard spectral-dynamics method~\cite{guarneri,lp}.
 
-For $m=\lfloor v\log T\rfloor$ choose the shell width so that $M_m T^{-p}\to0$. Sum~\eqref{spectral} over the retained orthonormal basis. The norm error from $z-z'$ after the \emph{whole projection} is at most $\sqrt\varepsilon$, not that number times the rank. Apply the atypical-shell bound to the original bounded source, not its spectral restriction. Let $T\to\infty$ then $\varepsilon\downarrow0$. Equation~\eqref{projection} and~\eqref{cone} give part 3.\hfill$\square$
+For $m=\lfloor v\log T\rfloor$ choose the shell width so that $M_m T^{-p}\to0$. Sum~\eqref{spectral} over the retained orthonormal basis. Contractivity bounds the norm of the projection of $U_t(z-z')$ by $\sqrt\varepsilon$, independently of its rank. The estimate for the atypical shells applies directly to the original bounded source $z$. Let $T\to\infty$ then $\varepsilon\downarrow0$. Equation~\eqref{projection} and~\eqref{cone} give part 3.\hfill$\square$
 
-\subsection{When does an information budget still force control costs to grow?}\label{sec:joint}
-\begin{corollary}[Subthreshold reports]\label{cor:joint}
-Suppose one additionally allows a finite message at each time, leaving the mean state on the accessible sites unchanged and satisfying $I(R{:}Y)\le B_0<\beta\eta\W_*$. For a depth-$d$ circuit impose this condition on a common region $R$ containing the backward cones of all message branches, for example the first $\ell+d$ sites. All controls may depend on the message. The divergence and lower bounds on the corresponding costs in Theorems~\ref{thm:B} and~\ref{thm:C} still hold.
+\subsection{Recovery with a constrained information budget}\label{sec:joint}
+\begin{corollary}[Control bounds under an information constraint]\label{cor:joint}
+Suppose a finite classical message $Y$ is available at each time, preserves the mean state on the accessible region $R$ and satisfies $I(R{:}Y)\le B_0<\beta\eta\W_*$. For a depth-$d$ circuit impose this condition on a common region $R$ containing the backward cones of all message branches, for example the first $\ell+d$ sites. All controls may depend on the message. The divergence and lower bounds on the corresponding costs in Theorems~\ref{thm:B} and~\ref{thm:C} still hold.
 \end{corollary}
 \begin{proof}
-By~\eqref{balance}, success requires $D(\rho_R\Vert\Omega_R)\ge\beta\eta\W_*-B_0>0$. The range arguments apply also to smaller regions by data processing. The cone argument bounds depth from below using the same information budget.
+By Eq.~\eqref{balance}, extraction of at least $\eta\W_*$ requires $D(\rho_R\Vert\Omega_R)\ge\beta\eta\W_*-B_0>0$. The range arguments apply also to smaller regions by data processing. The cone argument bounds depth from below using the same information budget.
 
-For the stronger circuit estimate let $s_y$ be the conditional state on the first $\ell$ sites after the selected preprocessing, and $b_y$ the output there of the \emph{same} preprocessing on the unconditional input. By data processing applied separately to each pair of inputs, $\E D(s_Y\Vert b_Y)\le I(R{:}Y)$. If all accessible blind outputs $b$ are close enough to $\Omega_\ell$, then $\norm{\log b-\log\Omega_\ell}_\infty<\beta\eta\W_*-B_0$ by full rank and fixed dimension. Hence $\beta\overline W\le\E D(s_Y\Vert\Omega_\ell)<\beta\eta\W_*$, a contradiction. Success therefore requires at least one blind preprocessing with output a fixed trace distance from thermal. Net its pullback of a norm-one Hermitian test distinguishing that output, along with the gates, to fixed accuracy. The added test costs a constant-size net; its deviation from thermal is again an overlap with $u_t$. The proof of part 2 applies unchanged.
+For the circuit estimate, denote by $s_y$ and $b_y$ the reduced states of the first $\ell$ sites obtained by applying the preprocessing selected by $y$ to the conditional and unconditional inputs, respectively. By data processing applied separately to each pair of inputs, $\E D(s_Y\Vert b_Y)\le I(R{:}Y)$. If all such unconditional outputs $b$ are sufficiently close to $\Omega_\ell$ in trace norm, then $\norm{\log b-\log\Omega_\ell}_\infty<\beta\eta\W_*-B_0$ by full rank and fixed dimension. Using $D(s_y\Vert\Omega_\ell)=D(s_y\Vert b_y)+\Tr s_y(\log b_y-\log\Omega_\ell)$ then gives $\beta\overline W\le\E D(s_Y\Vert\Omega_\ell)<\beta\eta\W_*$, contradicting the target. Thus some preprocessing of the unconditional input must produce a state separated from $\Omega_\ell$ by a fixed positive trace distance. A norm-one Hermitian observable detects this deviation. Since $\ell$ is fixed, a net of constant cardinality suffices to approximate the observable to fixed accuracy. Its pullback through the circuit has a deviation from the thermal expectation proportional to an overlap with $u_t$. The covering argument for part 2 therefore applies.
 \end{proof}
 The threshold gives a necessary information budget for avoiding the divergence. Attainability also depends on which messages and operations are available. Section~\ref{sec:info} quantifies this dependence for a fixed record.

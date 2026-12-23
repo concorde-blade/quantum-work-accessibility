@@ -53,7 +53,7 @@ def fractions(ax, rows):
         ax.plot(t[zero], 0, symbol, ms=3.9, color='black', mew=0, clip_on=False)
         ax.text(t[zero] + .16, .25, rf'$m\!=\!{m}$', fontsize=8.7, va='center')
     ax.axhline(1, color='black', lw=1.15, ls=(0, (5.35, 2.85)), zorder=4)
-    ax.text(19.95, 1.07, r'Global work  $\mathcal{W}_*=1/24$  $(L\to\infty)$',
+    ax.text(19.95, 1.07, r'Global ergotropy  $\mathcal{W}_*=1/24$  $(L\to\infty)$',
             ha='right', va='center', fontsize=8.1)
 
 
@@ -88,7 +88,7 @@ def draw(rows, speed):
     })
     fig, (a, b) = plt.subplots(1, 2, figsize=(16 / 2.54, 6.7 / 2.54))
     fig.subplots_adjust(left=.102, right=.977, bottom=.215, top=.868, wspace=.26)
-    for ax, title in [(a, '(a)  Fixed prefixes'), (b, '(b)  Half-work recovery')]:
+    for ax, title in [(a, '(a)  Ergotropy of fixed prefixes'), (b, r'(b)  Recovery range for $\eta=1/2$')]:
         ax.spines['left'].set_position(('outward', 4.5))
         ax.spines['bottom'].set_position(('outward', 5.5))
         ax.set_title(title, x=-.026, loc='left', fontsize=9.2, weight='bold', pad=7)

@@ -28,38 +28,45 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Global ergotropy can remain constant while every fixed finite region eventually becomes passive. We prove this for autonomous, number-conserving storage on a qubit half-chain. A finite core contains the entire initial perturbation of a positive-temperature product state, and the core state commutes with its bare Hamiltonian. Relaxation of this core suffices: in each fixed region, the maximum work extractable by a unitary becomes exactly zero after a region-dependent time. For quasi-local dynamics the spatial and temporal limits of recoverable work do not commute. Recovering any fixed fraction of the positive global ergotropy requires a diverging prefix length and, for a fixed terminal readout, a diverging depth of nearest-neighbor energy-preserving gates. Without specifying a relaxation rate, we obtain lower bounds of order $\log\log t$ on the range and $\sqrt{\log t/\log\log t}$ on the depth for a set of times of density one. On a uniform XX chain, both costs are of order $t$ for half recovery with a four-site readout. Sparse returns in other chains rule out a common pointwise rate. The bounds persist below an information threshold. For fixed finite records, optimal feedback gains at small budgets are zero, linear or square-root in the mutual information. We exclude the square-root response on every sufficiently relaxed fixed prefix. These results identify loss of local access to conserved work as an operational form of thermodynamic irreversibility.
+Autonomous, energy-preserving dynamics can render every fixed finite region passive while conserving global ergotropy. We establish this result for a qubit half-chain with a finite perturbation of a positive-temperature Gibbs product state. The initial state of the perturbed region commutes with its bare Hamiltonian. Under number-conserving dynamics, trace-norm relaxation of the joint state of this region suffices for eventual local passivity. For positive global ergotropy, recovery of any fixed fraction strictly between zero and one requires a diverging control range and a diverging depth of energy-preserving nearest-neighbor gates preceding a fixed-width readout. Under quasi-local dynamics, the spatial and long-time limits of local ergotropy do not commute. For a uniform XX chain with a stationary joint occupation distribution, both control requirements are of order $t$ for a recovery fraction of $1/2$ and a four-site readout. For a fixed finite record, the optimal feedback gain at small mutual information is zero, linear or of square-root order. Strict population ordering between energy sectors excludes the square-root response on every fixed prefix at sufficiently late times.
 \end{abstract}
 
-\section{What becomes inaccessible?}\label{sec:map}
-How can a region lose its capacity to deliver work without losing energy? In the uniform XX chain of Sec.~\ref{sec:chain}, the first three sites initially suffice to reach a half-work target. At $t=20$ in the $256$-site calculation, even the first $32$ sites yield zero work, and reaching half requires $39$ sites (Fig.~\ref{fig:recovery}). The full instantaneous occupation distribution is unchanged. What changes is how much of a pair of coherent modes lies within reach.
+\section{Introduction}\label{sec:map}
+The ergotropy of a quantum state depends on the spectrum of the state and its mean energy~\cite{abn}. A unitary evolution that conserves the bare Hamiltonian preserves both quantities globally. The reduced state of a finite region, by contrast, can undergo a change of spectrum at constant local energy. This distinction is relevant to work extraction from correlations~\cite{perarnau} and to the dependence of extractable work on the allowed operations~\cite{hierarchy}. We study the control resources required to recover a prescribed fraction of a conserved global ergotropy after autonomous storage. In contrast to protocols that alternate local control with free evolution~\cite{extended}, we terminate storage before extraction.
 
-\paragraph{Main result.} Let $\W_m(t)$ be the maximum work recoverable on the first $m$ sites after storage for time $t$. Let $R_\eta$ be the shortest such prefix for a target fraction $0<\eta<1$, and $D_\eta$ the least local preprocessing depth when the final extraction acts on the first $\ell$ sites. When the entire perturbed core relaxes, Theorem~\ref{thm:B} gives, for each fixed $m,\ell,\eta$,
+Consider a finite perturbation of a thermal product state on a qubit half-chain. Let $\W_*>0$ denote the thermodynamic limit of the global ergotropy, and let $\W_A(t)$ denote the ergotropy of a finite region $A$ after storage for time $t$. Our main result is that relaxation of the joint state on the initial support of the perturbation suffices for eventual local passivity. Under the assumptions of Theorem~\ref{thm:B},
 \begin{equation}\label{headline}
- \boxed{\quad \W_{\rm global}(t)=\W_*>0,\qquad
- \W_m(t)\longrightarrow0,\qquad R_\eta(t)\longrightarrow\infty,\qquad
- D_\eta(t;\ell)\longrightarrow\infty.\quad}
+ \W_{\rm global}(t)=\W_* ,\qquad
+ \forall A\text{ finite}\quad \exists\,t_A<\infty:\quad \W_A(t)=0\quad(t\ge t_A).
 \end{equation}
-Here global work is the large-box limit at fixed time. The local conclusion is stronger than convergence: for each $m$ there is a finite time $t_m$ after which $\W_m(t)=0$. Even a one-percent target then requires going beyond that prefix. With quasi-local storage every fixed fraction below one remains accessible on some finite prefix at each finite time (Lemma~\ref{lem:limits}).
+The vanishing of $\W_A$ is exact because the populations in distinct energy sectors become strictly ordered. The reduced state need only approach the Gibbs state asymptotically.
+
+For $0<\eta<1$, let $R_\eta(t)$ be the minimum length of an initial segment of the chain on which a unitary can extract $\eta\W_*$ or more. Let $D_\eta(t;\ell)$ be the minimum depth of an energy-preserving nearest-neighbor circuit followed by an unrestricted extraction unitary on the first $\ell$ sites. For fixed $\eta$ and $\ell$, Eq.~\eqref{headline} implies
+\begin{equation}\label{intro-cost}
+ R_\eta(t)\longrightarrow\infty,\qquad
+ D_\eta(t;\ell)\ge\pos{R_\eta(t)-\ell}\longrightarrow\infty.
+\end{equation}
+For quasi-local storage the global value is nevertheless the supremum over finite prefixes at each finite time (Lemma~\ref{lem:limits}). Theorem~\ref{thm:C} gives lower bounds on both control requirements in time density without assuming a rate of relaxation. The uniform XX chain exhibits linear growth for a particular preparation and readout (Fig.~\ref{fig:recovery}), whereas the construction in Theorem~\ref{thm:slow} excludes a common divergent pointwise lower bound over the model class.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{../figures/recovery.pdf}
-\caption{\textbf{A constant global benchmark and a growing recovery range.} Uniform XX chain, $256$ sites, $q=1/4$, $s=2/3$, unit hopping. (a) Work on fixed prefixes as a fraction of $\W_*=1/24$. Open and filled symbols mark the first samples below one half and at zero, respectively. (b) Shortest prefix reaching $\W_*/2$, shown every four time units (table spacing $0.25$). The slope $1.9676364\ldots$ follows from Eq.~\eqref{speed}. Equation~\eqref{cone} gives $D_{1/2}\ge [R_{1/2}-4]_+$ for a four-site readout. The finite chain illustrates the half-line result before boundary reflections.}\label{fig:recovery}
+\caption{\textbf{Local ergotropy and recovery range in the uniform XX chain.} The finite chain has $256$ sites, unit hopping, $q=1/4$ and $s=2/3$. (a) Ergotropy of the first $m$ sites in units of the thermodynamic-limit value $\W_*=1/24$. Open and filled symbols denote the first sampled values below $1/2$ and equal to zero, respectively. (b) Minimum prefix length for extraction of $\W_*/2$. Symbols show every sixteenth sample ($\Delta t=0.25$); the dashed line has the half-chain slope $v_{1/2}=1.9676364\ldots$ from Eq.~\eqref{speed}. The depth bound refers to a four-site readout.}\label{fig:recovery}
 \end{figure}
 
-\paragraph{Work and information.} After storage we switch off the interactions. On one copy in state $M$ with bare Hamiltonian $H$, ergotropy is the largest mean bare-energy reduction by a cyclic unitary~\cite{abn}:
+\paragraph{Work extraction and classical information.}
+After the interactions are switched off, the passive energy $P(M)$ and single-copy ergotropy $\W(M)$ of a state $M$ with bare Hamiltonian $H$ are
 \begin{equation}\label{def}
  P(M)=\min_{K=V^\dagger HV}\Tr KM,\qquad \W(M)=\Tr HM-P(M).
 \end{equation}
-The passive energy $P$ pairs decreasing eigenvalues of $M$ with increasing energies. During storage, conservation of bare energy and invariance of the global spectrum fix both terms globally. Locally, the spectrum can change even at fixed mean energy. We count the extracted mean energy separately from preparation, measurement, erasure, switching and control costs. The protocol uses only the sites present at readout, without a reset, extra copy or additional storage time. We use natural logarithms and set $\hbar$ and the qubit gap to one.
+The minimum over unitaries $V$ pairs the eigenvalues of $M$ in decreasing order with the energies in increasing order. Hence $\W$ is the maximal reduction of the mean bare energy under cyclic unitary control. We evaluate this reduction separately from the energetic costs of preparation, switching, measurement, erasure and control. Extraction uses a single copy without resets. We set $\hbar$ and the qubit gap to one and use natural logarithms.
 
-Can information about the exterior substitute for a larger controller? On a region $R$, let a classical message $Y$ give conditional states $M_y$ with mean $\rho_R$. Let $M'_y$ denote their outputs after message-dependent unitaries. With $\tau_R=e^{-\beta H_R}/Z$, $\beta>0$, the mean extracted work obeys
+Classical information can increase the extracted work by conditioning the control on a measurement outcome~\cite{dae,bernards,monitor,conditional}. On a region $R$, consider a finite classical message $Y$ with conditional states $M_y$ of mean $\rho_R$. Denote the states after message-dependent unitaries by $M'_y$. Relative to $\tau_R=e^{-\beta H_R}/Z$, $\beta>0$, the mean extracted work satisfies
 \begin{equation}\label{balance}
  \beta\overline W=D(\rho_R\Vert\tau_R)+I(R{:}Y)-\E D(M'_Y\Vert\tau_R).
 \end{equation}
-Expand the relative entropy $D(M\Vert\tau_R)=\beta\Tr H_R M-S(M)+\log Z$ and use unitary entropy preservation and $I(R{:}Y)=S(\rho_R)-\E S(M_Y)$. A message obtained solely by measuring the exterior $F$ satisfies $I(R{:}Y)\le I(R{:}F)$ by data processing. A preparation record can also carry information unavailable in $F$.
+This follows from $D(M\Vert\tau_R)=\beta\Tr H_R M-S(M)+\log Z$, invariance of entropy under unitaries and $I(R{:}Y)=S(\rho_R)-\E S(M_Y)$. For a message obtained by measuring the exterior $F$, data processing gives $I(R{:}Y)\le I(R{:}F)$. A separate preparation record need not satisfy this bound.
 
-Equation~\eqref{balance} separates two questions. Corollary~\ref{cor:joint} bounds the information needed to reach an \emph{absolute} work target as $R$ relaxes. Theorem~\ref{thm:A} determines the \emph{gain over blind extraction} for a fixed record. Because the blind output may retain free energy, subtracting that baseline need not give a gain bounded by $I(R{:}Y)/\beta$.
+We distinguish the information required to attain an absolute work target (Corollary~\ref{cor:joint}) from the gain relative to optimal extraction without feedback (Theorem~\ref{thm:A}). The latter depends on the degeneracy of the minimizing observables in Eq.~\eqref{def}. In particular, the residual relative entropy after optimal extraction without feedback need not vanish, so Eq.~\eqref{balance} does not imply an upper bound of $I(R{:}Y)/\beta$ on the gain.
 
 \input{dynamics}
 \input{bounds}

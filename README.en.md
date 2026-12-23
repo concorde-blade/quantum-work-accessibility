@@ -1,68 +1,86 @@
-# Quantum Work Accessibility and Thermodynamic Irreversibility
+# Conserved Global Ergotropy and Diverging Costs of Local Work Recovery
 
-**How can every fixed region lose its capacity to deliver work while global ergotropy stays constant?**
+We study how local relaxation affects access to work under autonomous, number-conserving dynamics. The system is a half-chain of equal-gap qubits with a finite perturbation of a positive-temperature Gibbs product state. The initial state of the perturbed region commutes with its bare Hamiltonian. We prove that if the joint state of this region relaxes in trace norm to thermal equilibrium, **global ergotropy is conserved while the ergotropy of each fixed finite region vanishes identically beyond a finite, region-dependent time.**
 
-We show that in a class of autonomous, energy-conserving quantum chains, relaxation of the entire initially perturbed core makes **every fixed finite region passive after a region-dependent time**. From then on, a unitary confined to that region extracts exactly zero work. Global ergotropy remains constant. Even a 1% recovery target eventually requires an unbounded control range and, with a fixed terminal readout, an unbounded depth of local control.
+For positive global ergotropy, the minimum range required to recover any fixed fraction strictly between zero and one diverges with storage time. The minimum depth of energy-preserving nearest-neighbor two-qubit gates also diverges when the final extraction unitary has fixed support at the boundary. These results characterize a form of thermodynamic irreversibility relative to spatially restricted control.
 
 [Paper (PDF)](paper/main.pdf) · [Theorems and proofs](THEORY.en.md) · [Models and data](MODELS.en.md) · [Reproduction](REPRODUCE.md) · [中文](README.md)
 
-[![Uniform XX chain: work on fixed prefixes falls to zero while the minimum range for half recovery grows.](figures/recovery.png)](figures/recovery.pdf)
+[![Ergotropy of fixed prefixes and the minimum prefix length for half recovery in a uniform XX chain.](figures/recovery.png)](figures/recovery.pdf)
 
-**From 3 to 39 sites.** In the 256-site uniform XX calculation, the first three sites initially suffice to extract half the global benchmark. At $`t=20`$, the first 32 sites yield zero work and half recovery requires at least 39. The full distribution of instantaneous occupations remains thermal. What changes is how much of a pair of coherent modes lies within reach. [Model and data](MODELS.en.md#chain) · [Derivation](paper/chain.tex) · [Plot](src/recovery.py)
+**Figure 1. Local ergotropy and recovery range in the uniform XX chain.** (a) Ergotropy of fixed prefixes without feedback, normalized by the global benchmark. (b) Minimum prefix length for a recovery fraction of $`1/2`$. Circles represent a 256-site open chain; the slope of the dashed line follows from the half-chain dispersion relation. For this preparation the joint occupation distribution at any single time remains thermal. The projections of two coherent modes onto the controlled region determine the change in local ergotropy. [Derivation](paper/chain.tex) · [Data](data/radii.csv) · [Plotting code](src/recovery.py)
 
-## 1. What disappears when a region thermalizes?
+## 1. Local relaxation and eventual passivity
 
-**Local access to work disappears.** Single-copy ergotropy is the maximum reduction in mean bare energy by a cyclic unitary after storage ends and interactions are switched off. Energy-preserving unitaries conserve the global mean energy and spectrum. The local spectrum can still change until no population inversion remains across energy levels.
+Single-copy ergotropy is the maximum decrease in mean bare energy attainable by a cyclic unitary after the interactions have been switched off. A global energy-preserving unitary preserves the mean bare energy and the spectrum of the global state, hence also its ergotropy. The spectrum of a reduced state can change even at constant local mean energy.
 
-Consider an equal-gap qubit half-chain with a positive-temperature product background. A finite core contains the entire initial perturbation and its state commutes with its bare Hamiltonian. We take the thermodynamic limit first and assume the joint core state relaxes pointwise under autonomous number-conserving storage. Let $`\mathcal W_*>0`$ denote global ergotropy and $`\mathcal W_m(t)`$ the work on the first $`m`$ sites without feedback. For number-covariant quasi-local automorphisms the order of limits matters:
+**Theorem 1.** A finite core $`C`$ contains the entire initial perturbation, with initial state $`\rho_C\otimes\Omega_{C^c}`$ and Gibbs product background $`\Omega`$. We take the thermodynamic limit at fixed time before the long-time limit. Assume that the thermodynamic limit $`\mathcal W_*`$ of global ergotropy is positive. Relaxation of the joint core state implies eventual passivity of every fixed finite region $`A`$:
+
+```math
+\mathcal W_{\rm global}(t)=\mathcal W_*>0,\qquad
+\forall A\ \text{finite},\quad \exists\,t_A<\infty:\quad
+\mathcal W_A(t)=0\quad (t\ge t_A).
+```
+
+Strict ordering of populations across distinct energy sectors sets in after a finite time and suffices for exact passivity. The state itself may approach the Gibbs state only asymptotically. [Relaxation criterion](THEORY.en.md#relaxation) · [Intersector population gap](THEORY.en.md#passivity)
+
+**Lemma 1.** If the dynamics also acts by number-covariant automorphisms of the quasi-local algebra, the ergotropy $`\mathcal W_m(t)`$ of the first $`m`$ sites approaches the global value as $`m`$ increases at each finite time. The spatial and long-time limits therefore do not commute:
 
 ```math
 \lim_{t\to\infty}\lim_{m\to\infty}\mathcal W_m(t)=\mathcal W_* ,\qquad
 \lim_{m\to\infty}\lim_{t\to\infty}\mathcal W_m(t)=0 .
 ```
 
-At each finite time some finite prefix can recover any specified fraction below one. Fix that prefix first, however, and it eventually becomes passive. [Theorem 1](THEORY.en.md#relaxation) · [Exact passivity](THEORY.en.md#passivity) · [Lemma 1](THEORY.en.md#limits)
+[Quasi-locality and order of limits](THEORY.en.md#limits) · [Proof](paper/dynamics.tex)
 
-## 2. How far must control extend, and how deep must the circuit be?
+## 2. Control range and circuit depth at fixed recovery fraction
 
-For a fixed target $`0\lt\eta\lt1`$, $`R_\eta`$ is the shortest prefix that suffices. With final extraction restricted to the first $`\ell`$ sites, $`D_\eta`$ is the least number of layers of nearest-neighbor energy-preserving two-qubit gates before readout. Each layer extends the backward cone by at most one site, so
+For $`0\lt\eta\lt1`$, let $`R_\eta(t)`$ be the length of the shortest prefix on which a unitary extracts at least $`\eta\mathcal W_*`$. If final extraction is restricted to the first $`\ell`$ sites, let $`D_\eta(t;\ell)`$ be the minimum preprocessing depth for the same target. Each layer consists of disjoint energy-preserving nearest-neighbor two-qubit gates and extends the backward causal cone by at most one site. Theorem 1 implies
 
 ```math
-R_\eta(t)\to\infty,\qquad D_\eta(t;\ell)\ge [R_\eta(t)-\ell]_+\to\infty .
+R_\eta(t)\longrightarrow\infty,\qquad
+D_\eta(t;\ell)\ge [R_\eta(t)-\ell]_+\longrightarrow\infty .
 ```
 
-For half recovery at $`t=20`$ in the figure, a four-site readout needs **at least 35 layers**. A serial sweep of **77 gates** on the first 40 sites recovers **57.94%** of the benchmark. These are lower and upper bounds on the minimum depth for the same target. [Causal cone](THEORY.en.md#costs) · [Decoder table](data/decoder.csv) · [Independent replay](src/recovery_checks.py)
+**General lower bounds.** Pointwise relaxation of the joint core state, without a prescribed rate, implies $`R_\eta(t)\gtrsim\log\log t`$ and $`D_\eta(t;\ell)\gtrsim\sqrt{\log t/\log\log t}`$ on a set of times of density one. A construction with sparse returns excludes a divergent pointwise lower bound common to the entire model class. [Causal cone](THEORY.en.md#costs) · [Theorem 2](THEORY.en.md#bounds) · [Theorem 3](THEORY.en.md#counterexample)
 
-## 3. How fast do the costs grow?
+**Uniform XX chain.** For the two-site perturbation in Fig. 1, the thermal excitation probability is $`q=1/4`$, the perturbation amplitude is $`s=2/3`$ and the hopping amplitude is one. The half-chain has global ergotropy $`\mathcal W_*=1/24`$, and
 
-- **General bounds.** Without specifying a relaxation rate, we obtain lower bounds of order $`\log\log t`$ on range and $`\sqrt{\log t/\log\log t}`$ on depth outside a set of times of vanishing relative length. Sparse returns rule out a common divergent lower rate at every sufficiently late time across the model class. [Theorem 2](THEORY.en.md#bounds) · [Theorem 3](THEORY.en.md#counterexample)
-- **Uniform XX chain.** Here $`R_{1/2}(t)/t\to1.9676364\ldots`$. For a four-site readout the minimum depth for half recovery is finite at every finite time and grows as $`\Theta(t)`$. The dashed ray in the figure comes from the half-line dispersion. [Model and proof](paper/chain.tex) · [Speeds for three targets](data/speeds.csv)
+```math
+\lim_{t\to\infty}\frac{R_{1/2}(t)}{t}=1.967636407\ldots,\qquad D_{1/2}(t;4)=\Theta(t).
+```
 
-## 4. Can environmental information replace physical access?
+For the 256-site open chain, $`R_{1/2}(0)=3`$. At $`t=20`$, $`\mathcal W_{32}=0`$ and $`R_{1/2}=39`$. The causal lower bound for a four-site readout is 35 layers. A sequence of 77 gates on the first 40 sites recovers 57.94% of the global benchmark, placing the minimum depth for half recovery between 35 and 77 layers. [Model](MODELS.en.md#chain) · [Asymptotic velocities](data/speeds.csv) · [Circuit data](data/decoder.csv) · [Independent calculation](src/recovery_checks.py)
 
-In a five-qubit example, reading the fifth qubit and selecting an operation on the first four raises work **from 0.5875 to 0.8**, matching joint control. In the relaxing chain, however, range and depth still diverge when the information budget stays a fixed positive amount below $`\beta\eta\mathcal W_*`$, with $`\beta`$ the inverse temperature. The message preserves the mean state and the budget covers a common region containing every branch’s backward cone. [Five-qubit example](MODELS.en.md#five) · [Corollary 1](THEORY.en.md#joint)
+## 3. Classical information and work recovery
 
-## 5. Which information increases extractable work?
+**Information requirement for a prescribed target.** Suppose a finite classical message $`Y`$ preserves the mean state of the accessible region $`R`$. If $`I(R{:}Y)\le B_0\lt\beta\eta\mathcal W_*`$, the divergence results and lower bounds on range and depth remain valid. Here $`\beta`$ is the inverse temperature. For a feedback circuit, $`R`$ must contain the backward causal cones of all message branches. [Corollary 1](THEORY.en.md#joint)
 
-For a fixed finite classical record, Hamiltonian and finite-dimensional system, optimize the message encoding and feedback operation. At small system–message mutual information budgets $`B`$, the optimal gain over blind extraction is **identically zero, linear or square-root** to leading order. A square-root gain requires the record to distinguish operations tied on the mean state. Strict ordering of the populations across energy shells rules this out on each sufficiently relaxed fixed prefix. [Theorem 4](THEORY.en.md#response) · [Corollary 2](THEORY.en.md#late-records) · [Action selection](figures/feedback.pdf)
+**Optimal feedback gain for a fixed record.** For a fixed finite-dimensional Hamiltonian and a fixed finite classical record, we optimize the stochastic encoder and conditional unitaries subject to a system–message mutual information budget $`B`$. The leading gain relative to optimal extraction without feedback depends on the degeneracy of the optimal operations at the mean state and on their action on the conditional states.
 
-## 6. Does recovering 99% cost as much information as recovering 100%?
+| Condition | Optimal gain as $`B\downarrow0`$ |
+|---|---|
+| All positive-probability branches admit a common optimal operation. | Zero at every budget |
+| There is no common optimum, but all operations optimal at the mean state yield the same final energy on each branch separately. | $`CB+o(B)`$ |
+| Two operations optimal at the mean state yield different final energies on at least one branch. | $`r_*\sqrt{2B}+O(B)`$ |
 
-In a separate three-angle spin model, as the angular amplitude $`t`$ tends to zero, recovering a fixed fraction $`0\lt\eta\lt1`$ of lost work costs $`\Theta(t^4)`$ in mutual information. Exact recovery costs $`\Theta(t^2)`$. Here the preparation itself changes and $`t`$ denotes an angle, not storage time. [Model and derivation](THEORY.en.md#recovery)
+Both nonzero coefficients are strictly positive. At sufficiently late times on each fixed prefix in Theorem 1, the intersector population gap makes the minimizing energy observable unique. For any such fixed time and record, a square-root response is excluded. [Theorem 4](THEORY.en.md#response) · [Corollary 2](THEORY.en.md#late-records) · [Feedback figure](figures/feedback.pdf)
 
-## Quantitative comparisons in other models
+## 4. Additional models and quantitative comparisons
 
-| Research question | Our result | Derivation and data |
+| Model and constraints | Analytical or numerical result | Source |
 |---|---|---|
-| How different can two readouts of one channel be? | With identical full-record information and gain, the optimal gains differ by a factor of **2,105.75** at 10⁻⁸ nat. Both vanish as the budget tends to zero, but their ratio diverges. | [Optima at five budgets](MODELS.en.md#optima) |
-| Can access to more sites substitute for information? | Two reports match in system posteriors and both mutual informations. With a larger region, the gain from one report **falls by 25%** while the other **rises by 26.97%**. | [Two-qubit test](MODELS.en.md#joint-gain) |
-| Do identical occupation histories imply the same recovery speed? | With the source controlled, a phase switch changes the range needed for half recovery from at most two sites per arm to linear growth at **1.91407 sites per arm per unit time**. | [Work front](MODELS.en.md#front) |
-| Do equivalent records yield the same work? | Access to one independent thermal qubit reverses the ordering of two layouts. Their normalized work changes from **0 and 4/27** to **4/9 and 28/81**, respectively. | [Energy shells](MODELS.en.md#pairing) |
+| Three-angle spin preparation | As the angular amplitude $`t\to0`$, the mutual information required to recover a fixed fraction $`0\lt\eta\lt1`$ of the lost work is $`\Theta(t^4)`$, versus $`\Theta(t^2)`$ for exact recovery. The preparation varies in this limit. | [Asymptotic analysis](THEORY.en.md#recovery) |
+| Five-qubit phase record | An energy measurement on the fifth qubit followed by feedback on the first four increases mean extracted work from 0.5875 to 0.8, the joint five-qubit optimum. | [Spectral ordering](MODELS.en.md#five) |
+| Two readouts of one channel | Both full records have equal mutual information and gain. At 10⁻⁸ nat, the ratio of optimal axial to transverse gain is approximately 2,105.75. Both gains vanish as the budget tends to zero, but their ratio diverges. | [Optima](MODELS.en.md#optima) |
+| Joint two-qubit control | Two encodings have identical system posteriors and matched mutual information at both control widths. Enlarging the region reduces the feedback gain by 25% for one encoding and increases it by 26.97% for the other. | [Joint test](MODELS.en.md#joint-gain) |
+| Two-arm phase propagation | The occupation measurement histories have identical distributions. With control of the source, half recovery requires at most two sites per arm without phase encoding. With encoding, the asymptotic velocity is 1.91407 sites per arm per unit time. | [Propagation model](MODELS.en.md#front) |
+| Seven-qubit energy-shell pairing | Adding an independent qubit at the same temperature changes the normalized ergotropies of two informationally equivalent layouts from 0 and 4/27 to 4/9 and 28/81, reversing their order. | [Shell pairing](MODELS.en.md#pairing) |
 
-[![Left: readouts of one channel. Center: two-arm work front. Right: ordering reversal from energy-shell pairing.](figures/overview.png)](figures/overview.pdf)
+[![Environmental readout, two-arm phase propagation and energy-shell pairing.](figures/overview.png)](figures/overview.pdf)
 
-**Panels a–c:** Environmental readout, work front and energy-shell pairing. The [feasible axial encoding in panel a](MODELS.en.md#readout) gives a lower bound on the ratio of optimal gains.
+**Figure 2. Environmental readout, two-arm propagation and energy-shell pairing.** The [symmetric axial encoding](MODELS.en.md#readout) in panel (a) provides a lower bound on the ratio of optimal gains. Panel (b) and Fig. 1 use distinct preparations and spectral weights.
 
-[Manuscript source](paper/main.tex) · [References](paper/references.bib) · [Vector figure](figures/overview.pdf) · [First boundary crossing](https://github.com/concorde-blade/quantum-information-thermodynamics)
+[LaTeX source](paper/main.tex) · [References](paper/references.bib) · [Vector figure](figures/overview.pdf) · [First boundary crossing](https://github.com/concorde-blade/quantum-information-thermodynamics)
 
-The analysis, writing and code used AI assistance. All figures report model calculations.
+All figures report model calculations. The analysis, writing and code were developed with AI assistance.
