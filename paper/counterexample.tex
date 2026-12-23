@@ -1,12 +1,12 @@
 \section{Why no common pointwise rate is possible}\label{sec:slow}
-It is consistent to have $R_\eta(t)\to\infty$ in each chain and no single diverging function that lower-bounds the rate for all chains. The order of quantifiers matters.
+The uniform chain has a well-defined front speed. Can any divergent lower bound hold at every sufficiently late time throughout the model class? The following construction separates growth at typical times from growth along a sparse sequence.
 
 \begin{theorem}[Sparse slow times with no weak bonds]\label{thm:slow}
 Fix $0<\eta<1$ and a finite $\ell$ with $C_{\ell-2}>\eta$. For every prescribed $f(t)\to\infty$ there is a \emph{single fixed} chain~\eqref{XX} with $\inf_j J_j>0$, pointwise relaxation of every fixed prefix and a sequence $t_l\to\infty$ such that
 \begin{equation}\label{slow}
  \frac{R_\eta(t_l)+D_\eta(t_l;\ell)}{f(t_l)}\longrightarrow0 .
 \end{equation}
-The same chain can have both $\log R_\eta(t)/\log t$ and $\log D_\eta(t;\ell)/\log t$ tend to one in time density. Its bonds may depend on the requested $f$; it does not defeat all $f$ simultaneously. No assertion of typicality for random or homogeneous chains is made.
+The same chain can have both $\log R_\eta(t)/\log t$ and $\log D_\eta(t;\ell)/\log t$ tend to one in time density. The chain is chosen for the prescribed $f$ and then held fixed.
 \end{theorem}
 
 \subsection{A decaying return amplitude with sparse nonlinear rephasings}
@@ -31,17 +31,17 @@ The measures converge weakly: the masses stay within $1/64$ of one and~\eqref{fo
 The returning phase is not constant. Its complexity still increases with $l$.
 
 \subsection{A uniform lower bound on the hopping amplitudes}
-We give details since a hidden sequence of weak bonds would change the meaning of the example. For trigonometric polynomials $Q$ of degree $n\ge1$ we claim
+To separate delayed recovery from weak hopping, we bound every bond from below. For trigonometric polynomials $Q$ of degree $n\ge1$ we claim
 \begin{equation}\label{bernstein}
  \norm{Q'}_{L^2(\widetilde\nu)}\le A n\norm Q_{L^2(\widetilde\nu)}.
 \end{equation}
-Choose $j$ with $t_j\le n<t_{j+1}$. From layer $j+1$ onward, the change in the unnormalized squared norm to the limit is at most $b^{j+1}\norm Q_{L^2(\widetilde\nu_0)}^2/32$ by~\eqref{lift} and $\norm{\widehat Q}_1^2\le(2n+1)\norm Q_{L^2(\widetilde\nu_0)}^2$. Since $bw_j\le w_{j+1}\le Mw_j$, the limiting norm is uniformly comparable to that for $W_j(\theta)=w_j(\cos\theta)$. This applies to $Q'$ as well.
+Choose $j$ with $t_j\le n<t_{j+1}$. Compare layer $j+1$ to the unnormalized limit. The tail starts at $l=j+2$, so $2n\le2t_{l-1}$ throughout the sum. The change in the squared norm is at most $b^{j+1}\norm Q_{L^2(\widetilde\nu_0)}^2/32$ by~\eqref{lift} and $\norm{\widehat Q}_1^2\le(2n+1)\norm Q_{L^2(\widetilde\nu_0)}^2$. Since $bw_j\le w_{j+1}\le Mw_j$, the limiting norm is uniformly comparable to that for $W_j(\theta)=w_j(\cos\theta)$. This applies to $Q'$ as well.
 
 At circular distance $u$, $W_j(\theta)/W_j(\theta')\le C(1+nu)^A$ for constants independent of the layer (enlarge $A$ as needed). For $t_i u\le1$, sum the log differences using bounded $(\log P)'$ and $u\sum t_i=O(1)$ over these factors. There are at most $1+\log_2^+(nu)$ others by doubling, each bounded in ratio by $M/b$. Use the smooth, compactly supported multiplier $\chi(k/n)$ equal to one on $[-1,1]$ in its argument. The derivative kernel obeys $|K_n'(u)|\le C_L n^2(1+nu)^{-L}$: the trivial sum is $O(n^2)$, and $L$ finite differences of $\ii k\chi(k/n)$ have absolute sum $O_L(n^{2-L})$. Conjugating by $\sqrt{W_j}$ and taking $L>A/2+2$, row and column integrals are $O(n)$. Schur's test and norm comparison prove~\eqref{bernstein} even if the limiting measure is singular.
 
 Let $a_n,b_n$ be the least $L^2$ norms of monic degree-$n$ polynomials on the circle and interval respectively. Differentiating the circle minimizer as an algebraic polynomial and dividing by $n$ yields $a_n\ge a_{n-1}/A$ by~\eqref{bernstein}. For monic interval $Q$, $2^nz^nQ((z+z^{-1})/2)$ is monic, so $2^n b_n\ge a_{2n}$. Conversely the circle minimizer $P_{2n-1}$ has real coefficients by reflection symmetry. The real part of $z^{1-n}P_{2n-1}(z)$ has leading cosine $\cos(n\theta)$, giving $2^n b_n\le2a_{2n-1}$. Thus $b_n/b_{n-1}\ge 1/(4A^3)$ for $n\ge2$, with $b_1$ controlled by the second moment. In the orthonormal polynomial basis multiplication by $x$ is tridiagonal by orthogonality, has zero diagonal by evenness and bonds $J_n=b_n/b_{n-1}\le1$. This constructs the fixed half-chain. The lower bound depends on the requested accuracy, not on the subsequent choice of $f$.
 
-\subsection{From the spectral construction to work and depth}
+\subsection{From the spectral construction to work and depth}\label{sec:decode}
 The evolved first two columns correspond to $e^{-\ii tx}$ times $1,x/b_1$ in $L^2(\nu)$. All fixed matrix elements decay: Fourier decay persists with any continuous weight by uniform approximation by finite exponential sums. Thus the columns vanish on fixed prefixes, implying local relaxation by~\eqref{area}. At $t_l$,~\eqref{chirp} approximates both columns, with error $O(\epsilon)$ since $b_1$ has a uniform lower bound. Truncate $e^{-\ii B_l x^3}$ at exponential order $N\ge4eB_l+O_\epsilon(1)$; the real-axis Taylor remainder is bounded by $B_l^{N+1}/(N+1)!$. Both columns then lie to $O(\epsilon)$ in the span of the first $r_l=O_\epsilon(1+B_l)$ sites, because polynomial degree indexes sites.
 
 Project the columns and orthogonalize by the polar factor: their Gram matrix differs from the identity by $O(\epsilon^2)$. Bottom-up neighboring Givens rotations send the first orthonormal column to site one, then the second to site two in at most $2r_l$ layers. Implement each rotation by its particle-number-preserving second quantization on the neighboring pair. No empty site is needed. The fermion norm identity $\norm{c(g)}=\norm g_2$ bounds the error in the likelihood perturbation by $O(\epsilon)$, hence the fixed-readout work error by $O(\ell\epsilon)$. Choose $\epsilon$ first to fit the strict capacity margin $C_{\ell-2}-\eta$. Equation~\eqref{cone} and $f(t_l)\ge l^2(1+B_l)$ now yield~\eqref{slow}.

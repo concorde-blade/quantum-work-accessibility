@@ -1,8 +1,10 @@
 \documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \usepackage[margin=25mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
-\usepackage[hidelinks,pdfauthor={},pdftitle={When does quantum work become inaccessible?}]{hyperref}
+\usepackage[hidelinks,bookmarksnumbered,pdfauthor={},pdftitle={Conserved Global Ergotropy and Diverging Costs of Local Work Recovery}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
@@ -20,42 +22,50 @@
 \newcommand{\pos}[1]{[#1]_+}
 \allowdisplaybreaks[2]
 \setlength{\emergencystretch}{1.6em}
-\title{When does quantum work become inaccessible?\\[3pt]\large Information, spatial range and the depth of local control}
+\newtheorem{lemma}{Lemma}
+\title{Conserved Global Ergotropy and Diverging Costs\\of Local Work Recovery}
 \author{}\date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-A controller can lose work by not knowing which operation to apply or by not reaching the sites where it must act. We study the maximum mean energy decrease on a single copy. For every fixed finite classical record the optimal gain from a small report is identically zero, linear, or proportional to the square root of system--message mutual information. We identify both nonzero coefficients. For an initially local perturbation of an invariant thermal product state on a half-chain, autonomous relaxation of the perturbed core alone forces the recoverable fraction on every fixed prefix to vanish. Without a relaxation rate we obtain lower bounds of order $\log\log t$ on the range and $\sqrt{\log t/\log\log t}$ on the depth for most times. A positive lower spectral dimension improves the range bound to logarithmic. A fixed chain with uniformly positive bonds defeats any proposed common pointwise rate. A relative-entropy balance relates the two control problems without equating information and work.
+Global ergotropy can remain constant while every fixed finite region eventually becomes passive. We prove this for autonomous, number-conserving storage on a qubit half-chain. A finite core contains the entire initial perturbation of a positive-temperature product state, and the core state commutes with its bare Hamiltonian. Relaxation of this core suffices: in each fixed region, the maximum work extractable by a unitary becomes exactly zero after a region-dependent time. For quasi-local dynamics the spatial and temporal limits of recoverable work do not commute. Recovering any fixed fraction of the positive global ergotropy requires a diverging prefix length and, for a fixed terminal readout, a diverging depth of nearest-neighbor energy-preserving gates. Without specifying a relaxation rate, we obtain lower bounds of order $\log\log t$ on the range and $\sqrt{\log t/\log\log t}$ on the depth for a set of times of density one. On a uniform XX chain, both costs are of order $t$ for half recovery with a four-site readout. Sparse returns in other chains rule out a common pointwise rate. The bounds persist below an information threshold. For fixed finite records, optimal feedback gains at small budgets are zero, linear or square-root in the mutual information. We exclude the square-root response on every sufficiently relaxed fixed prefix. These results identify loss of local access to conserved work as an operational form of thermodynamic irreversibility.
 \end{abstract}
 
-\section{One objective, three questions}\label{sec:map}
-After storage stops and the interactions are switched off, a cyclic unitary $V$ on an accessible system in state $M$ lowers the mean bare energy by $\Tr M(H-V^\dagger HV)$. With no other restrictions the maximum is the ergotropy~\cite{abn},
+\section{What becomes inaccessible?}\label{sec:map}
+How can a region lose its capacity to deliver work without losing energy? In the uniform XX chain of Sec.~\ref{sec:chain}, the first three sites initially suffice to reach a half-work target. At $t=20$ in the $256$-site calculation, even the first $32$ sites yield zero work, and reaching half requires $39$ sites (Fig.~\ref{fig:recovery}). The full instantaneous occupation distribution is unchanged. What changes is how much of a pair of coherent modes lies within reach.
+
+\paragraph{Main result.} Let $\W_m(t)$ be the maximum work recoverable on the first $m$ sites after storage for time $t$. Let $R_\eta$ be the shortest such prefix for a target fraction $0<\eta<1$, and $D_\eta$ the least local preprocessing depth when the final extraction acts on the first $\ell$ sites. When the entire perturbed core relaxes, Theorem~\ref{thm:B} gives, for each fixed $m,\ell,\eta$,
+\begin{equation}\label{headline}
+ \boxed{\quad \W_{\rm global}(t)=\W_*>0,\qquad
+ \W_m(t)\longrightarrow0,\qquad R_\eta(t)\longrightarrow\infty,\qquad
+ D_\eta(t;\ell)\longrightarrow\infty.\quad}
+\end{equation}
+Here global work is the large-box limit at fixed time. The local conclusion is stronger than convergence: for each $m$ there is a finite time $t_m$ after which $\W_m(t)=0$. Even a one-percent target then requires going beyond that prefix. With quasi-local storage every fixed fraction below one remains accessible on some finite prefix at each finite time (Lemma~\ref{lem:limits}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{../figures/recovery.pdf}
+\caption{\textbf{A constant global benchmark and a growing recovery range.} Uniform XX chain, $256$ sites, $q=1/4$, $s=2/3$, unit hopping. (a) Work on fixed prefixes as a fraction of $\W_*=1/24$. Open and filled symbols mark the first samples below one half and at zero, respectively. (b) Shortest prefix reaching $\W_*/2$, shown every four time units (table spacing $0.25$). The slope $1.9676364\ldots$ follows from Eq.~\eqref{speed}. Equation~\eqref{cone} gives $D_{1/2}\ge [R_{1/2}-4]_+$ for a four-site readout. The finite chain illustrates the half-line result before boundary reflections.}\label{fig:recovery}
+\end{figure}
+
+\paragraph{Work and information.} After storage we switch off the interactions. On one copy in state $M$ with bare Hamiltonian $H$, ergotropy is the largest mean bare-energy reduction by a cyclic unitary~\cite{abn}:
 \begin{equation}\label{def}
  P(M)=\min_{K=V^\dagger HV}\Tr KM,\qquad \W(M)=\Tr HM-P(M).
 \end{equation}
-The minimum pairs descending populations with ascending energies. This is not a deterministic battery yield or a net gain after control, preparation, feedback, erasure and switching costs. No fresh ancilla, second copy, bath reset or uncharged waiting is allowed. Logs are natural. In the chain we set $\hbar$ and the bare gap to one.
+The passive energy $P$ pairs decreasing eigenvalues of $M$ with increasing energies. During storage, conservation of bare energy and invariance of the global spectrum fix both terms globally. Locally, the spectrum can change even at fixed mean energy. We count the extracted mean energy separately from preparation, measurement, erasure, switching and control costs. The protocol uses only the sites present at readout, without a reset, extra copy or additional storage time. We use natural logarithms and set $\hbar$ and the qubit gap to one.
 
-\begin{enumerate}
-\item \textbf{Which record matters?} Theorem~\ref{thm:A} classifies all small-budget responses for a fixed finite record. The example in Sec.~\ref{sec:three} keeps the entire unconditioned channel fixed.
-\item \textbf{How much must we reach?} Theorem~\ref{thm:B} needs a local return test, not a hypothesis on the spreading of work. A core is the support of the \emph{initial} perturbation, not an arbitrary thermometer.
-\item \textbf{How fast must costs grow?} Theorems~\ref{thm:C} and~\ref{thm:slow} distinguish bounds at most times from those at every late time. Corollary~\ref{cor:joint} allows a limited report as well as coherent control.
-\end{enumerate}
-For a fixed region $R$, let a classical message $Y$ give conditional states $M_y$ with mean $\rho_R$, and let $M'_y$ be the unitary outputs. With $\tau_R=e^{-\beta H_R}/Z$ and $\beta>0$,
+Can information about the exterior substitute for a larger controller? On a region $R$, let a classical message $Y$ give conditional states $M_y$ with mean $\rho_R$. Let $M'_y$ denote their outputs after message-dependent unitaries. With $\tau_R=e^{-\beta H_R}/Z$, $\beta>0$, the mean extracted work obeys
 \begin{equation}\label{balance}
- \boxed{\beta\overline W=D(\rho_R\Vert\tau_R)+I(R{:}Y)-\E D(M'_Y\Vert\tau_R).}
+ \beta\overline W=D(\rho_R\Vert\tau_R)+I(R{:}Y)-\E D(M'_Y\Vert\tau_R).
 \end{equation}
-Here $D$ denotes quantum relative entropy. Expand $D(M\Vert\tau_R)=\beta\Tr H_R M-S(M)+\log Z$, average and use entropy preservation. A message adds information to the account, but the available actions determine the residual term. In particular $I/\beta$ does \emph{not} in general bound the gain over the best blind unitary: the blind output can itself have nonzero residual free energy. If the message comes solely from measuring the exterior $C$, then $I(R{:}Y)\le I(R{:}C)$ by data processing. A retained preparation record need not obey that last bound.
+Expand the relative entropy $D(M\Vert\tau_R)=\beta\Tr H_R M-S(M)+\log Z$ and use unitary entropy preservation and $I(R{:}Y)=S(\rho_R)-\E S(M_Y)$. A message obtained solely by measuring the exterior $F$ satisfies $I(R{:}Y)\le I(R{:}F)$ by data processing. A preparation record can also carry information unavailable in $F$.
 
-\begin{figure}[ht]
-\centering\includegraphics[width=\linewidth]{../figures/evidence.pdf}
-\caption{Two different experiments. (a) A feasible axial report already beats the optimal transverse report by a factor $210.576$ at $10^{-6}$ nat. The axial curve is not asserted to be the entire optimum. (b) A uniform chain of 256 sites, $q=1/4$, $s=2/3$. Every instantaneous occupation string has its initial probability. Different accessible prefixes lose their work at different times. Fractions use the infinite-volume initial work. Section~\ref{sec:chain} derives this example, not a universal velocity.}\label{fig:compare}
-\end{figure}
+Equation~\eqref{balance} separates two questions. Corollary~\ref{cor:joint} bounds the information needed to reach an \emph{absolute} work target as $R$ relaxes. Theorem~\ref{thm:A} determines the \emph{gain over blind extraction} for a fixed record. Because the blind output may retain free energy, subtracting that baseline need not give a gain bounded by $I(R{:}Y)/\beta$.
 
-\input{information}
 \input{dynamics}
 \input{bounds}
 \input{chain}
 \input{counterexample}
+\input{information}
 \input{context}
 \bibliographystyle{unsrt}
 \bibliography{references}

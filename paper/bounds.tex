@@ -5,7 +5,7 @@ Let $h(q)=-q\log q-(1-q)\log(1-q)$ and measure time in a fixed unit. Write $z=x/
 Fix $0<\eta<1$ and $\ell<\infty$.
 \begin{enumerate}
 \item Under \emph{pointwise} core relaxation in Theorem~\ref{thm:B}, for every $0<v<1/(2h(q))$ the total length of times in $[T,2T]$ with $R_\eta(t)\le v\log\log T$ is at most $T^{o(1)}$. No quantitative relaxation rate is assumed.
-\item Under the same assumptions, if $d_T^2\log(2+d_T)=o(\log T)$, the same length bound holds for $D_\eta(t;\ell)\le d_T$. In particular some $c_*>0$ gives, in time density,
+\item Under the same assumptions, if $d_T^2\log(2+d_T)=o(\log T)$, the same length bound holds for $D_\eta(t;\ell)\le d_T$. At the larger scale $d_T=c\sqrt{\log T/\log\log T}$ with $c>0$ sufficiently small, the exceptional length is $O(T^{1/2})$. Thus for some $c_*>0$, in time density,
 \begin{equation}\label{circuit}
  D_\eta(t;\ell)\ge c_*\sqrt{\log t/\log\log t}.
 \end{equation}
@@ -33,7 +33,7 @@ The cone bound~\eqref{cone} alone only gives a double logarithm. Count the disti
 \begin{equation}\label{net}
  \exp\{C_{\ell,\eta}(1+d)^2\log(2+d)\}.
 \end{equation}
-Indeed each layer's matching can be encoded by occupied positions. A compact fixed-dimensional gate set has an operator-norm $\epsilon$-net with polynomial size in $1/\epsilon$ by a Euclidean volume bound; use centers in the set. Include the fixed-size final gate. Taking $\epsilon=c_{\ell,\eta}/N$, telescoping changes the pulled-back observable $Y=P^\dagger(H_\ell-V^\dagger H_\ell V)P$ by at most $\eta\W_*/2$. Its norm is at most $\ell$, independent of the support of $P$, and $\omega(Y)\le0$ by passivity. This is a gate-net argument~\cite{knill}, not a computational hardness assumption.
+Indeed each layer's matching can be encoded by occupied positions. A compact fixed-dimensional gate set has an operator-norm $\epsilon$-net with polynomial size in $1/\epsilon$ by a Euclidean volume bound; use centers in the set. Include the fixed-size final gate. Taking $\epsilon=c_{\ell,\eta}/N$, telescoping changes the pulled-back observable $Y=P^\dagger(H_\ell-V^\dagger H_\ell V)P$ by at most $\eta\W_*/2$. Its norm is at most $\ell$, independent of the support of $P$, and $\omega(Y)\le0$ by passivity. This count uses a covering of the allowed circuits~\cite{knill}.
 
 Each net point succeeding at half target requires $\Re\langle Y,u_t\rangle_\omega\ge\eta\W_*/(2\norm{x}_{2,\omega})$. The separated-time argument bounds its total success length by a constant. Multiplying by~\eqref{net} proves part 2: taking $d_T=c\sqrt{\log T/\log\log T}$ with $c$ small gives length $O(T^{1/2})$. Shrink $c$ once when passing from windows to individual times.
 
@@ -46,13 +46,13 @@ Indeed, in the cyclic spectral representation, bound the time weight by a consta
 
 For $m=\lfloor v\log T\rfloor$ choose the shell width so that $M_m T^{-p}\to0$. Sum~\eqref{spectral} over the retained orthonormal basis. The norm error from $z-z'$ after the \emph{whole projection} is at most $\sqrt\varepsilon$, not that number times the rank. Apply the atypical-shell bound to the original bounded source, not its spectral restriction. Let $T\to\infty$ then $\varepsilon\downarrow0$. Equation~\eqref{projection} and~\eqref{cone} give part 3.\hfill$\square$
 
-\subsection{A link between classical messages and coherent control}\label{sec:joint}
+\subsection{When does an information budget still force control costs to grow?}\label{sec:joint}
 \begin{corollary}[Subthreshold reports]\label{cor:joint}
-Suppose one additionally allows a finite message at each time, leaving the mean state on the accessible sites unchanged and satisfying $I(R{:}Y)\le B_0<\beta\eta\W_*$. For circuits, charge this information on at least the entire backward cone. All controls may depend on the message. The divergence and lower bounds on the corresponding costs in Theorems~\ref{thm:B} and~\ref{thm:C} still hold.
+Suppose one additionally allows a finite message at each time, leaving the mean state on the accessible sites unchanged and satisfying $I(R{:}Y)\le B_0<\beta\eta\W_*$. For a depth-$d$ circuit impose this condition on a common region $R$ containing the backward cones of all message branches, for example the first $\ell+d$ sites. All controls may depend on the message. The divergence and lower bounds on the corresponding costs in Theorems~\ref{thm:B} and~\ref{thm:C} still hold.
 \end{corollary}
 \begin{proof}
 By~\eqref{balance}, success requires $D(\rho_R\Vert\Omega_R)\ge\beta\eta\W_*-B_0>0$. The range arguments apply also to smaller regions by data processing. The cone argument bounds depth from below using the same information budget.
 
-For the stronger circuit estimate let $s_y$ be the conditional state on the last $\ell$ readout sites after the selected preprocessing (the first $\ell$ sites of the chain), and $b_y$ the output there of the \emph{same} preprocessing on the unconditional input. By data processing applied separately to each pair of inputs, $\E D(s_Y\Vert b_Y)\le I(R{:}Y)$. If all accessible blind outputs $b$ are close enough to $\Omega_\ell$, then $\norm{\log b-\log\Omega_\ell}_\infty<\beta\eta\W_*-B_0$ by full rank and fixed dimension. Hence $\beta\overline W\le\E D(s_Y\Vert\Omega_\ell)<\beta\eta\W_*$, a contradiction. Success therefore requires at least one blind preprocessing with output a fixed trace distance from thermal. Net its pullback of a norm-one Hermitian test distinguishing that output, along with the gates, to fixed accuracy. The added test costs a constant-size net; its deviation from thermal is again an overlap with $u_t$. The proof of part 2 applies unchanged.
+For the stronger circuit estimate let $s_y$ be the conditional state on the first $\ell$ sites after the selected preprocessing, and $b_y$ the output there of the \emph{same} preprocessing on the unconditional input. By data processing applied separately to each pair of inputs, $\E D(s_Y\Vert b_Y)\le I(R{:}Y)$. If all accessible blind outputs $b$ are close enough to $\Omega_\ell$, then $\norm{\log b-\log\Omega_\ell}_\infty<\beta\eta\W_*-B_0$ by full rank and fixed dimension. Hence $\beta\overline W\le\E D(s_Y\Vert\Omega_\ell)<\beta\eta\W_*$, a contradiction. Success therefore requires at least one blind preprocessing with output a fixed trace distance from thermal. Net its pullback of a norm-one Hermitian test distinguishing that output, along with the gates, to fixed accuracy. The added test costs a constant-size net; its deviation from thermal is again an overlap with $u_t$. The proof of part 2 applies unchanged.
 \end{proof}
-This is a necessary bound, not a claim that a budget above the threshold suffices. The information term in~\eqref{balance} bounds absolute work on a thermal input; the gain in Theorem~\ref{thm:A} is measured above a different baseline.
+The threshold gives a necessary information budget for avoiding the divergence. Attainability also depends on which messages and operations are available. Section~\ref{sec:info} quantifies this dependence for a fixed record.

@@ -1,12 +1,12 @@
-\section{An explicit chain with static occupations}\label{sec:chain}
-Here is a way to see why work can leave a prefix without changing \emph{any} instantaneous occupation probability. It will also supply the physical source in the counterexample. Set $q=1/4$, $s=2/3$ and use a two-site likelihood perturbation
+\section{A growing recovery range at fixed occupations}\label{sec:chain}
+Figure~\ref{fig:recovery} shows a loss of locally extractable work at fixed energy. We derive both curves from the same two propagating modes. The same preparation will also enter Theorem~\ref{thm:slow}. Set $q=1/4$, $s=2/3$ and use a two-site likelihood perturbation
 \begin{equation}\label{XX}
  x=s(|01\rangle\langle10|+|10\rangle\langle01|),\qquad
  G=\sum_{j\ge1} J_j(\sigma_j^+\sigma_{j+1}^-+\sigma_j^-\sigma_{j+1}^+),\quad 0<J_j\le1.
 \end{equation}
-The core is positive after adding the identity in~\eqref{perturb}; the two paths have the same bare energy. The qubit hopping maps under Jordan--Wigner to the one-particle tridiagonal matrix $L$ with off-diagonals $J_j$. The source is the second quantization of $s(|1\rangle\langle2|+|2\rangle\langle1|)$ in one-particle notation. Explicitly the fermions are $c_j=(\prod_{k<j}(1-2n_k))\sigma_j^-$; the strings cancel between adjacent sites. The quadratic commutator evolves the two columns as $u=e^{-\ii tL}e_1$, $v=e^{-\ii tL}e_2$.
+The state $\rho_C=\Omega_C(\id+x)$ is positive since $s<1$, and the two configurations have the same bare energy. The qubit hopping maps under Jordan--Wigner to the one-particle tridiagonal matrix $L$ with off-diagonals $J_j$. The source is the second quantization of $s(|1\rangle\langle2|+|2\rangle\langle1|)$ in one-particle notation. Explicitly the fermions are $c_j=(\prod_{k<j}(1-2n_k))\sigma_j^-$; the strings cancel between adjacent sites. The quadratic commutator evolves the two columns as $u=e^{-\ii tL}e_1$, $v=e^{-\ii tL}e_2$.
 
-At each site one column is real and the other purely imaginary, by bipartiteness and the exponential series. Thus every diagonal entry of $uv^\dagger+vu^\dagger$ vanishes. The full occupation distribution in every box stays exactly thermal; this is not a statement about repeated invasive measurements. Tracing out sites beyond $m$ simply restricts the two columns to $u_m,v_m$: unmatched exterior creation or annihilation operators have zero thermal expectation, and the exterior diagonal vanishes. The projected one-particle matrix has trace zero and nonzero eigenvalues, when present, $\pm\xi_m$ with
+At each site one column is real and the other purely imaginary, by bipartiteness and the exponential series. Thus every diagonal entry of $uv^\dagger+vu^\dagger$ vanishes. The full occupation distribution in every box stays exactly thermal at each separately sampled time. Tracing out sites beyond $m$ simply restricts the two columns to $u_m,v_m$: unmatched exterior creation or annihilation operators have zero thermal expectation, and the exterior diagonal vanishes. The projected one-particle matrix has trace zero and nonzero eigenvalues, when present, $\pm\xi_m$ with
 \begin{equation}\label{area}
  \xi_m=\sqrt{\norm{u_m}^2\norm{v_m}^2-|\langle u_m,v_m\rangle|^2}.
 \end{equation}
@@ -23,14 +23,21 @@ Also $\W_1=0$. For $J_j=1$ the core relaxes pointwise and $R_\eta(t)/t\to v_\eta
  \sqrt{F_1(v_\eta)F_2(v_\eta)}=\frac{a+\eta(s-a)}s,\qquad
  F_j(v)=\frac{2\gamma-\sin(2j\gamma)/j}{\pi},\quad \gamma=\arcsin(v/2).
 \end{equation}
-In particular $v_{1/2}=1.9676364\ldots$ for this preparation, not a general propagation constant.
+In particular $v_{1/2}=1.9676364\ldots$ for this preparation.
 \end{proposition}
 \begin{proof}
-At spectator occupation $j$ the split pair at total energy $j+1$ has probabilities $qd\,q^jd^{n-j}(1\pm s\xi_m)$. Neutral directions keep their Gibbs probabilities. With $c=q/d=1/3$, $c(1+s)\le1$, $c\le1-s$, and $c^2(1+s)\le1-s$. Consequently the only strict inversions involve a minus below and a plus one energy higher. Exchanging the smaller of the two multiplicities saves $q^{j+1}d^{n-j}(s\xi_m-a)$ per pair when positive. Different cuts use different signs, so they can all be optimized simultaneously. This proves~\eqref{exact}. The binomial concentration at $q<1/2$ gives $C_n\to1$; global columns are orthonormal. Notably $C_0=0$: global work is not the initial work of the isolated two-site core.
+At spectator occupation $j$ the split pair at total energy $j+1$ has probabilities $qd\,q^jd^{n-j}(1\pm s\xi_m)$. Neutral directions keep their Gibbs probabilities. With $c=q/d=1/3$, $c(1+s)\le1$, $c\le1-s$, and $c^2(1+s)\le1-s$. Consequently the only strict inversions pair a minus state with a plus state one energy higher. Exchanging the smaller of the two multiplicities saves $q^{j+1}d^{n-j}(s\xi_m-a)$ per pair when positive. Different cuts use different signs, so they can all be optimized simultaneously. This proves~\eqref{exact}. The binomial concentration at $q<1/2$ gives $C_n\to1$; global columns are orthonormal. Notably $C_0=0$: global work is not the initial work of the isolated two-site core.
 
 For a uniform half-line the sine transform diagonalizes $L$ with eigenvalue $2\cos k$, $0<k<\pi$. Fixed entries vanish by the Riemann--Lebesgue lemma after the energy change of variables. For clarity, extend initial $e_j$ oddly to $(e_j-e_{-j})/\sqrt2$ on the full line. Its Fourier density is $2\sin^2(jk)$ with measure $\dd k/(2\pi)$. In the characteristic function of position divided by $t$, multiplication by $e^{\ii\lambda n/t}$ shifts momentum by $\lambda/t$. The difference of dispersion phases times $t$ converges to $\lambda$ times the group velocity, up to Fourier sign convention. Dominated convergence and taking absolute position give the distribution of $2|\sin k|$~\cite{walk}. Thus $\norm{u_{\lfloor vt\rfloor}}^2,\norm{v_{\lfloor vt\rfloor}}^2$ tend to $F_1(v),F_2(v)$. The cross term is purely imaginary and $v=Lu$ in column notation; only the boundary product $\bar u_m u_{m+1}$ can contribute to its imaginary part. This vanishes since the limiting velocity measure is atomless (bound a moving site by any fixed small velocity interval). The continuous product of the two strictly increasing distribution functions gives~\eqref{speed} by bracketing the first successful prefix.\end{proof}
 
-\begin{figure}[ht]
-\centering\includegraphics[width=.72\linewidth]{../figures/radius.pdf}
-\caption{The minimum prefix for half of the infinite-volume initial work in the uniform example. Solid: 256 sites, step $0.25$; the inset enlarges early times. Dashed: the limit in~\eqref{speed}, not a fit. The asymptotic theorems below use one infinite chain before long times, not the late-time limit of this box.}\label{fig:speed}
-\end{figure}
+At $t=0$, $\xi_m=1$ for $m\ge2$, yet the isolated two-site core yields zero work. Adding a third site makes the fraction $C_1=3/4$ accessible. As the two modes spread, the threshold $s\xi_m>a$ eventually fails on each fixed prefix. The advancing half-work front therefore tracks the ability to collect the two modes, even though the mean energy of every prefix remains $mq$.
+
+\paragraph{Finite readout, finite depth at each time.} For half-work recovery with a four-site readout we have a constructive upper bound as well as a lower bound:
+\begin{equation}\label{sandwich}
+ [R_{1/2}(t)-4]_+\le D_{1/2}(t;4)\le 2\max\{4,R_{2/3}(t)\}.
+\end{equation}
+Indeed $\xi_m\to1$ at fixed $t$, so $r=\max\{4,R_{2/3}(t)\}$ is finite. Equation~\eqref{exact} and $C_{r-2}\le1$ imply $\xi_r\ge11/12$. Rotate the two eigenmodes with eigenvalues $\pm\xi_r$ of the restricted one-particle matrix to sites one and two. Bottom-up adjacent Givens rotations align the first vector with site one; orthogonality then allows the second to be aligned with site two without touching site one. Their number-preserving second quantizations use at most $2r$ layers in total. The remaining modes have thermal weights, so the four-site work is $qC_2(s\xi_r-a)\ge\W_*/2$ since $C_2=3/4$. Equations~\eqref{speed} and~\eqref{sandwich} give $D_{1/2}(t;4)=\Theta(t)$ on the uniform chain.
+
+For example, in the $256$-site chain at $t=20$, the first $39$ sites reach the half-work target and $40$ reach two thirds. The cone bound requires at least $35$ layers for a four-site readout. A serial sweep of $77$ gates on the first $40$ sites recovers $57.94\%$ of $\W_*$, giving an explicit upper bound for the same half-work task.
+
+Readout width matters. For $\ell=1$ the state is bounded above by $(1+s)$ times the thermal state, a bound preserved by every allowed preprocessing. The output is diagonal with excitation probability at most $(1+s)q=5/12$, so a one-site readout yields zero work at all times.

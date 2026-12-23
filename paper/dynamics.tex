@@ -1,32 +1,36 @@
-\section{Why a fixed region fails}\label{sec:dynamic}
-Take a qubit half-chain, $H_0=\sum_j n_j$, $n=|1\rangle\langle1|$, $0<q<1/2$, $\beta=\log[(1-q)/q]$. Let $\omega$ be the thermal product state with restriction $\Omega_m=\operatorname{diag}(1-q,q)^{\otimes m}$ on the first $m$ sites. Initially only a fixed prefix $C$ differs from this background: $\rho_C\otimes\Omega_{C^c}$ with $[\rho_C,H_C]=0$. The notation denotes consistent local states. The \emph{entire} initial perturbation is in $C$.
+\section{Local thermalization and the cost of recovering work}\label{sec:dynamic}
+\paragraph{Storage.} Consider a qubit half-chain with $H_0=\sum_j n_j$, $n=|1\rangle\langle1|$, $0<q<1/2$, $\beta=\log[(1-q)/q]$. Let $\omega$ be the thermal product state with restriction $\Omega_m=\operatorname{diag}(1-q,q)^{\otimes m}$ on the first $m$ sites. Initially only a fixed prefix $C$ differs from this background: $\rho_C\otimes\Omega_{C^c}$ with $[\rho_C,H_C]=0$. Thus $C$ contains the \emph{entire} initial perturbation.
 
-Storage is a fixed autonomous, bare-energy-preserving unitary evolution. In finite boxes write $\alpha_t(A)=e^{-\ii tG}Ae^{\ii tG}$, $[G,H_0]=0$. First take the thermodynamic limit at fixed time and fixed regions. Assume the limit is a group of product-state-preserving, number-covariant automorphisms, strongly continuous in the thermal Hilbert space. The background is stationary, not a renewed reservoir. No finite box is assumed to relax forever. Put
+Storage is a fixed autonomous, bare-energy-preserving unitary evolution. In finite boxes write $\alpha_t(A)=e^{-\ii tG}Ae^{\ii tG}$, $[G,H_0]=0$. First take the thermodynamic limit at fixed time and fixed regions. Assume the limit is a group of product-state-preserving, number-covariant automorphisms, strongly continuous in the thermal Hilbert space. All long-time limits below refer to that infinite system. The thermal background is stationary throughout storage. Put
 \begin{equation}\label{perturb}
  x=\Omega_C^{-1}\rho_C-\id,\quad \langle A,B\rangle_\omega=\omega(A^\dagger B),\quad U_t x=\alpha_t(x),\quad
  \rho_m(t)=\Omega_m(\id+E_m U_t x).
 \end{equation}
 Here $E_m$ averages the exterior with its thermal state, the orthogonal projection onto the finite local operator space. The formula follows in a box by commuting the reference state through the evolution and then taking the local limit. The projected operator is neutral, Hermitian, of mean zero and bounded in operator norm by $\norm{x}_\infty$. The group $U_t$ is unitary in the thermal inner product.
 
-Let $\W_m(t)$ be~\eqref{def} on the first $m$ sites. Set $\W_*=\lim_{L\to\infty}\W_L(0)>0$; finite-box global work is constant by isospectrality and energy conservation. This limit exists by monotonicity under adding accessible sites and the finite initial relative-entropy bound. An isolated core can itself be passive. For $0<\eta<1$ let
+\paragraph{Global benchmark and control tasks.} Write $\W^{[L]}(t)$ for the ergotropy of an entire box of $L$ spins, and $\W_m(t)$ for that of the first $m$ spins of the half-chain. Conservation of bare energy and unitary invariance of the spectrum give $\W^{[L]}(t)=\W^{[L]}(0)$ for every $L$ containing $C$. At $t=0$ one can ignore additional spins, and Eq.~\eqref{balance} bounds $\beta\W^{[L]}(0)$ by $D(\rho_C\Vert\Omega_C)$. Consequently
+\begin{equation}\label{global}
+ \W_{\rm global}(t):=\lim_{L\to\infty}\W^{[L]}(t)=\sup_m\W_m(0)=:\W_* .
+\end{equation}
+We assume $\W_*>0$; the isolated core itself may be passive. For $0<\eta<1$ define
 \begin{equation}\label{costs}
  R_\eta(t)=\min\{m:\W_m(t)\ge\eta\W_*\},\qquad
- D_\eta(t;\ell)=\text{minimum preprocessing depth to attain }\eta\W_* .
+ D_\eta(t;\ell)=\min\{d:\text{depth }d\text{ suffices for }\eta\W_*\}.
 \end{equation}
-For depth, the terminal arbitrary unitary acts on only the first fixed $\ell$ sites. Before it, each layer consists of disjoint nearest-neighbor two-qubit gates conserving the pair's bare energy. Parameters and time may be known exactly. There is no measurement or report unless explicitly added. Empty feasible sets cost infinity. For a preparation circuit $P$ and final unitary $V$, replacing $VP$ by $P^\dagger VP$ keeps the work and confines its support to the backward cone. Thus
+In the range problem any unitary on the prefix is admissible. In the depth problem an arbitrary terminal unitary acts only on the first $\ell$ sites, with $\ell$ fixed. Before it, each layer consists of disjoint nearest-neighbor two-qubit gates conserving the pair's bare energy. Parameters and time may be known exactly. There is no measurement or report unless explicitly added. Empty feasible sets cost infinity. For a preprocessing circuit $P$ and final unitary $V$, replacing $VP$ by $P^\dagger VP$ keeps the work and confines its support to the backward cone. Thus
 \begin{equation}\label{cone}
  D_\eta(t;\ell)\ge \pos{R_\eta(t)-\ell}.
 \end{equation}
-We do not assume every energy-conserving unitary can be compiled into such gates~\cite{marvian}.
+Each layer extends this cone by at most one site. The inequality is one-sided because symmetry constrains which operations local gates can implement~\cite{marvian}.
 
-\begin{theorem}[One local return test]\label{thm:B}
+\begin{theorem}[Vanishing local ergotropy and diverging recovery costs]\label{thm:B}
 For the initial state and autonomous group above, the following are equivalent as $t\to\infty$:
 \begin{enumerate}
 \item $\rho_C(t)\to\Omega_C$ in trace norm;
 \item $g(t)=\langle x,U_t x\rangle_\omega/\norm{x}_{2,\omega}^2\to0$;
 \item $\rho_m(t)\to\Omega_m$ for every fixed $m$.
 \end{enumerate}
-Each implies $\W_m(t)/\W_*\to0$ for every fixed $m$, and $R_\eta,D_\eta\to\infty$ for every fixed target and fixed readout. All implications hold also with convergence in time density, in which case the three conditions are equivalent to absence of atoms in the spectral probability measure of $x$.
+Each implies Eq.~\eqref{headline} for every fixed $m$, $0<\eta<1$ and $\ell<\infty$. In fact, for every fixed finite region $A$ there is $t_A<\infty$ such that $\W_A(t)=0$ for all $t\ge t_A$. With convergence in time density the three conditions are equivalent to absence of atoms in the spectral probability measure of $x$; the cost limits then hold in time density and $\W_A=0$ on a set of times of density one for each fixed $A$.
 \end{theorem}
 \begin{proof}
 The numerator of $g$ is the deviation of a core observable from its thermal mean. If it tends to zero, so does $\langle y,U_t x\rangle_\omega$ for every finite linear combination $y$ of time translates of $x$, since only fixed time shifts occur. Approximate in the cyclic subspace; its orthogonal complement contributes zero. Hence $U_t x$ tends weakly to zero, and every finite-rank projection $E_m U_t x$ tends to zero in norm. Equation~\eqref{perturb} yields the third assertion; the converse is immediate. Further,
@@ -34,10 +38,32 @@ The numerator of $g$ is the deviation of a core observable from its thermal mean
  0\le\beta\W_m(t)\le D(\rho_m(t)\Vert\Omega_m)
  \le\log(1+\norm{E_m U_t x}_{2,\omega}^2).
 \end{equation}
-The first upper bound is~\eqref{balance} without a message. For the second, apply Jensen to the logarithm of the commuting likelihood ratio, weighted by $\rho_m$. Monotonicity in $m$ and~\eqref{cone} finish the pointwise claim.
+The first upper bound follows from Eq.~\eqref{balance} without a message. For the second, apply Jensen to the logarithm of the commuting likelihood ratio, weighted by $\rho_m$.
 
-A property holds in time density if the relative length of its exceptional set in $[0,T]$ tends to zero. For convergence this is required at every fixed tolerance. Fixed time shifts preserve it. Writing $g(t)=\int e^{-\ii tE}\mu(\dd E)$, the average of $|g|^2$ on $[0,T]$ tends to $\sum_E\mu(\{E\})^2$ by integrating the two-frequency kernel and using dominated convergence. Boundedness makes zero mean square equivalent to convergence to zero in time density. The same cyclic-subspace argument applies.
+To see why work becomes exactly zero, put $X_m=E_m U_t x$. For fixed $m$ all norms are equivalent, so $\epsilon_m=\norm{X_m}_\infty\to0$. Number covariance makes $X_m$ block diagonal in the excitation number $k$. Each eigenvalue in block $k$ lies in $q^k(1-q)^{m-k}[1-\epsilon_m,1+\epsilon_m]$. The smallest population in block $k$ thus exceeds the largest in block $k+1$ by at least
+\begin{equation}\label{gap}
+ q^k(1-q)^{m-k-1}(1-2q-\epsilon_m)>0\qquad(0\le k<m)
+\end{equation}
+once $\epsilon_m<1-2q$. The state is then passive: it commutes with the energy and its populations are ordered across distinct energies. Each unitary on $A\subseteq[1,m]$ extends by the identity, so $0\le\W_A\le\W_m=0$. Monotonicity in $m$ gives $R_\eta(t)>m$, and Eq.~\eqref{cone} gives the depth claim.
+
+A property holds in time density if the relative length of its exceptional set in $[0,T]$ tends to zero. For convergence this is required at every fixed tolerance. Fixed time shifts preserve it. Writing $g(t)=\int e^{-\ii tE}\mu(\dd E)$, the average of $|g|^2$ on $[0,T]$ tends to $\sum_E\mu(\{E\})^2$ by integrating the two-frequency kernel and using dominated convergence. Boundedness makes zero mean square equivalent to convergence to zero in time density. The same cyclic-subspace argument now applies in density, since only finitely many shifts are needed for each tolerance. In particular the violation set of $\epsilon_m<1-2q$ has density zero.
 \end{proof}
-\begin{remark}
-The detector must see the whole initial source. A time-programmed swap of a single excited qubit into a neighboring thermal site followed by stopping leaves the original site thermal and the work nearby. It is not a fixed autonomous group. A second independent nonthermal source placed outside the measured core would also invalidate the inference. The theorem concerns every \emph{fixed prefix}, not a movable window that follows an excitation.
-\end{remark}
+\paragraph{Why the whole core matters.} A time-programmed swap of an excited qubit with its thermal neighbor, followed by stopping, leaves the original site thermal and the work nearby. The time shifts used in the proof require an autonomous group. An independent perturbation outside the tested core would likewise escape the test. A window moving with an excitation poses a different access problem.
+
+\begin{lemma}[Order of the spatial and temporal limits]\label{lem:limits}
+Suppose in addition that $\alpha_t$ acts by number-covariant automorphisms of the quasi-local spin algebra (the operator-norm closure of the local observables). For each fixed $t$, $\sup_m\W_m(t)=\W_*$. Under the pointwise relaxation hypothesis of Theorem~\ref{thm:B},
+\begin{equation}\label{orders}
+ \lim_{t\to\infty}\lim_{m\to\infty}\W_m(t)=\W_*,\qquad
+ \lim_{m\to\infty}\lim_{t\to\infty}\W_m(t)=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every fixed-prefix operation is available in every sufficiently large box. Taking the box limit gives $\W_m(t)\le\W_*$. Conversely take an initial local extraction unitary $V=e^{\ii K}$ with $K$ local and self-adjoint. Write $\partial$ for the norm generator of bare number rotations, $\partial A=\ii[H_0,A]$ on local observables. The work of $V$ in a state $\varphi$ is $\ii\varphi(V^\dagger\partial V)$. Number covariance gives $\partial\alpha_t(K)=\alpha_t(\partial K)$, and the state at time $t$ satisfies $\varphi_t\circ\alpha_t=\varphi_0$ by the storage convention in Eq.~\eqref{perturb}.
+
+Put $K_m=E_m\alpha_t(K)$. The contractions $E_m$ fix every local observable for all sufficiently large $m$, hence converge to the identity in norm on each quasi-local observable. They commute with number rotations, so $K_m$ and $\partial K_m$ converge in norm to $\alpha_t(K)$ and $\alpha_t(\partial K)$. The identity
+\[
+ \partial e^{\ii K_m}=\ii\int_0^1 e^{\ii(1-s)K_m}(\partial K_m)e^{\ii sK_m}\,\dd s
+\]
+then gives convergence of both the unitaries and their derivatives. Their work at time $t$ converges to the work of $V$ at time zero. Taking the supremum over $V$ proves equality. Monotonicity in $m$ and Theorem~\ref{thm:B} now give Eq.~\eqref{orders}.
+\end{proof}
+Thus any fixed fraction below one is reachable on some finite prefix at each fixed time under this additional hypothesis. The statement concerns the supremum of finite-support extractions. Compiling an extraction into the restricted gate set is a separate question.

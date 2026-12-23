@@ -1,17 +1,19 @@
-\section{Which information can change the discharge?}\label{sec:info}
+\section{When does a record increase extractable work?}\label{sec:info}
+Corollary~\ref{cor:joint} limits what a small message can achieve on a relaxing region. We now hold the accessible system and the record fixed, and ask which messages improve on the best operation chosen without a message. This finite-dimensional problem also applies outside the chain model.
+
 A fixed measurement has finitely many labels $x$, prior $p_x>0$ and states $\rho_x$ on a finite-dimensional system. Write $\sigma=\sum p_x\rho_x$. The controller can design any finite classical channel $X\to Y$. Write $q_y=\Pr(Y=y)$, $\pi_x^y=\Pr(X=x\mid Y=y)$, $M_y=\sum_x\pi_x^y\rho_x$. We charge
 \begin{align}
  I_Y&=I(S{:}Y)=\E D(M_Y\Vert\sigma), &
  G_Y&=\E\W(M_Y)-\W(\sigma)=P(\sigma)-\E P(M_Y),\nonumber\\
  \V(B)&=\sup_{I_Y\le B}G_Y.\label{report}
 \end{align}
-This is neither a communication rate nor generally $I(X{:}Y)$. The feasibility constraint is $\sum_y q_y\pi^y=p$, not just $\E M_Y=\sigma$: the encoder is $q_y\pi_x^y/p_x$~\cite{persuasion}. No optimization over a different quantum measurement is included.
+The budget constrains correlations with the system, rather than the bit length of $Y$ or the label information $I(X{:}Y)$. The feasibility constraint is $\sum_y q_y\pi^y=p$, not just $\E M_Y=\sigma$: the encoder is $q_y\pi_x^y/p_x$~\cite{persuasion}. The original measurement stays fixed.
 
 Denote the minimizing observables in~\eqref{def} by $\K(M)$. The loss relative to reporting the original label is
 \begin{equation}\label{regret}
  G_X-G_Y=\sum_y q_y\min_{K=V^\dagger HV}\sum_x\pi_x^y[\Tr K\rho_x-P(\rho_x)].
 \end{equation}
-Every summand inside brackets is nonnegative. Thus a message can pool labels losslessly precisely when \emph{all} its positive-weight labels share an optimum. Pairwise intersections alone are not the test. For arbitrary preparations the gain is a feedback advantage, not necessarily a previous storage loss.
+Every summand inside brackets is nonnegative. Thus a message can pool labels losslessly precisely when \emph{all} its positive-weight labels share an optimum. Likewise $G_Y=0$ precisely when all positive-weight $M_y$ share a single optimum: apply the same regret formula to merging those messages into one.
 
 \begin{theorem}[Fixed-record trichotomy]\label{thm:A}
 For fixed $H$, states and positive prior, exactly one case holds:
@@ -20,7 +22,7 @@ For fixed $H$, states and positive prior, exactly one case holds:
 \item There is no common optimum, but for each $x$, $\Tr K\rho_x$ is the same for all $K\in\K(\sigma)$. Then $\V(B)=CB+o(B)$ as $B\downarrow0$, with $0<C<\infty$.
 \item Some pair in $\K(\sigma)$ gives different expectations on some $\rho_x$. Then $\V(B)=r_*\sqrt{2B}+O(B)$, where $r_*>0$.
 \end{enumerate}
-No commutativity or energy preservation of the preparation is required. A record or Hamiltonian varying with the budget is a different limit.
+The states may be noncommuting and the preparation may change the mean energy. The record and Hamiltonian stay fixed as the budget decreases.
 \end{theorem}
 
 \subsection{Proof: selecting a tied action versus changing the action}
@@ -56,10 +58,40 @@ $\norm{M-\sigma}_g\le\sqrt{2D(M\Vert\sigma)}+cD(M\Vert\sigma)$ by Taylor expansi
 The center is a convex combination of finitely many contact points $b_i$: otherwise a separating direction moves it closer to all contacts, hence by compactness decreases the radius. With those weights use displacements $U_i=t(b_i-b)/r_*$. They average to zero, give selection $t r_*$ and cost $t^2/2+O(t^3)$. A fixed linear right inverse of $v\mapsto\sum_x v_x\rho_x$ from the zero-sum hyperplane onto $T$ lifts these displacements to changes of label probabilities averaging to zero. Positivity of $p_x$ ensures feasibility. Taking $t=\sqrt{2B}-c'B$ with large enough $c'$ proves the lower bound.\hfill$\square$
 
 \subsection{The same channel, two responses}\label{sec:three}
-Set $H=\operatorname{diag}(0,1,1)$, $\rho=\operatorname{diag}(7,9,1)/17$, and let $J$ exchange the excited levels. The two random unitary ensembles are $\{(3/4,\id),(1/4,J)\}$ and $\{(1/2,\sqrt{3}\id/2\pm\ii J/2)\}$, the latter with two signs. Equivalently measure a coherent controlled-swap meter in two bases. Both give $3M/4+JMJ/4$ for every input $M$, the same branch spectra and full gain $2/17$. The mean is $\operatorname{diag}(7,7,3)/17$. The ground and the first excited direction tie. Only the first record distinguishes them.
+Set $H=\operatorname{diag}(0,1,1)$, $\rho=\operatorname{diag}(7,9,1)/17$, and let $J$ exchange the excited levels. The two random unitary ensembles are $\{(3/4,\id),(1/4,J)\}$ and $\{(1/2,\sqrt{3}\id/2\pm\ii J/2)\}$, the latter with two signs. These two records result from measuring a coherent controlled-swap meter in two bases, with $J$ acting as the identity on the ground state. Both give $3M/4+JMJ/4$ for every input $M$, the same branch spectra and full gain $2/17$. The mean is $\operatorname{diag}(7,7,3)/17$. The ground and the first excited direction tie. Only the first record distinguishes them.
 
 The excited block has weight $p=10/17$, mean polarization $m=0.4$ and full radius $a=0.8$. Its posterior radius $r$ gives work $p(r-m)_+/2$ by direct sorting. Put $f(r)=[(1+r)\log(1+r)+(1-r)\log(1-r)]/2$. Axial posterior polarizations $m\pm u$, equiprobable, give
 \[
  B=p[(f(m+u)+f(m-u))/2-f(m)],\qquad G_{\parallel}=pu/4\quad(0\le u\le0.4).
 \]
-The priors are respected since axial endpoints are $\pm a$. This witness attains the leading coefficient: on the axial line the selection functional is a positive part of slope $p/2$, with metric $p/(1-m^2)$, giving $G_{\parallel}\sim\sqrt{p(1-m^2)B/8}$. For transverse endpoints $(m,\pm\sqrt{a^2-m^2})$, all radii satisfy $r\ge m$. Convexity of $f$ bounds the average radius at fixed budget, with equality for opposite reports of identical radius. Thus $B=p[f(r)-f(m)]$, $\V_\perp=p(r-m)/2$. The witness-to-optimum ratio at $B=10^{-6}$ is $210.5758\ldots$; both gains tend to zero.
+The priors are respected since axial endpoints are $\pm a$. This witness attains the leading coefficient: on the axial line the selection functional is a positive part of slope $p/2$, with metric $p/(1-m^2)$, giving $G_{\parallel}\sim\sqrt{p(1-m^2)B/8}$. For transverse endpoints $(m,\pm\sqrt{a^2-m^2})$, all radii satisfy $r\ge m$. Convexity of $f$ bounds the average radius at fixed budget, with equality for opposite reports of identical radius. Thus $B=p[f(r)-f(m)]$, $\V_\perp=p(r-m)/2$. The witness-to-optimum ratio in Fig.~\ref{fig:feedback} at $B=10^{-6}$ is $210.5758\ldots$; both gains tend to zero.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{../figures/feedback.pdf}
+\caption{\textbf{A weak message resolves a tie.} (a) On the nonnegative axial branch the work is $p(z-m)_+/2$. The filled circle at $m=0.4$ gives the blind optimum. Equal probabilities at $z=0.2,0.6$ (open circles) preserve the mean but yield positive average work (square). (b) The two readouts agree on the channel and full gain. At $10^{-6}$ nat even the symmetric axial encoding yields about $210.6$ times the optimal transverse gain.}\label{fig:feedback}
+\end{figure}
+
+\subsection{Feedback after local relaxation}\label{sec:late}
+The square-root advantage in Fig.~\ref{fig:feedback} requires an operation tie that some conditional state can resolve. Equation~\eqref{gap} rules out such ties at late times on a fixed prefix and gives a bound uniform over its records.
+
+\begin{corollary}[Late-time feedback on a fixed prefix]\label{cor:late}
+Assume pointwise relaxation in Theorem~\ref{thm:B}. For each fixed $m$ there exists a finite time beyond which every finite classical report with mean state $\sigma=\rho_m(t)$ satisfies
+\begin{equation}\label{linearbound}
+ 0\le G_Y\le I(S{:}Y)/(2a_m),\qquad a_m=\tfrac12(1-2q)q^{m-1},
+\end{equation}
+where $S$ denotes the prefix. At any such fixed time the small-budget optimum for a fixed record is identically zero or linear to leading order.
+\end{corollary}
+\begin{proof}
+Take $\epsilon_m\le(1-2q)/2$ in Eq.~\eqref{gap}. All adjacent population gaps are at least $a_m$, so $\sigma+a_m H_m$ remains passively ordered with unit energy gap. For $K=V^\dagger H_m V$, passive sorting of this positive operator gives
+\[
+ \Tr[(K-H_m)\sigma]\ge a_m\Tr[(H_m-K)H_m]
+     =\tfrac12 a_m\norm{K-H_m}_{\rm HS}^2,
+\]
+where $\norm{\cdot}_{\rm HS}$ is the Hilbert--Schmidt norm. Thus $H_m$ is the unique minimizing observable. For any posterior $M$, Cauchy--Schwarz followed by completion of the square gives
+\[
+ \W(M)=\max_K\Tr[(H_m-K)M]\le\frac{\norm{M-\sigma}_{\rm HS}^2}{2a_m}
+ \le\frac{D(M\Vert\sigma)}{2a_m},
+\]
+where $\norm{M-\sigma}_{\rm HS}^2\le\norm{M-\sigma}_1^2/2\le D(M\Vert\sigma)$. The first inequality follows by separating positive and negative eigenvalues of a traceless Hermitian difference (each part has trace norm $\norm{M-\sigma}_1/2$); the second is quantum Pinsker with natural logs. Average and use $\W(\sigma)=0$. The classification follows from Theorem~\ref{thm:A}.
+\end{proof}
+The bound is uniform in late time and in the record at fixed $m$. The coefficient $1/(2a_m)$ grows with $m$; the asymptotic classification takes the budget to zero with the record held fixed.
